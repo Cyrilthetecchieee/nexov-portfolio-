@@ -1,0 +1,85 @@
+<svg width="480" height="680" viewBox="0 0 480 680" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="480" y2="680" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#035E54"/>
+      <stop offset="55%" stop-color="#024F47"/>
+      <stop offset="100%" stop-color="#01332E"/>
+    </linearGradient>
+    <radialGradient id="glow1" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(360 160) rotate(120) scale(260)">
+      <stop stop-color="#80DEBB" stop-opacity="0.28"/>
+      <stop offset="1" stop-color="#80DEBB" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow2" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(110 540) rotate(45) scale(280)">
+      <stop stop-color="#FBFBDC" stop-opacity="0.16"/>
+      <stop offset="1" stop-color="#FBFBDC" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="480" height="680" fill="url(#bgGrad)"/>
+  <rect width="480" height="680" fill="url(#glow1)"/>
+  <rect width="480" height="680" fill="url(#glow2)"/>
+
+  <!-- Subtle architectural grid -->
+  <g stroke="#FBFBDC" stroke-opacity="0.06" stroke-width="1">
+    <line x1="80" y1="0" x2="80" y2="680"/>
+    <line x1="160" y1="0" x2="160" y2="680"/>
+    <line x1="240" y1="0" x2="240" y2="680"/>
+    <line x1="320" y1="0" x2="320" y2="680"/>
+    <line x1="400" y1="0" x2="400" y2="680"/>
+    <line x1="0" y1="120" x2="480" y2="120"/>
+    <line x1="0" y1="240" x2="480" y2="240"/>
+    <line x1="0" y1="360" x2="480" y2="360"/>
+    <line x1="0" y1="480" x2="480" y2="480"/>
+    <line x1="0" y1="600" x2="480" y2="600"/>
+  </g>
+
+  <!-- Main Interface Window Card -->
+  <rect x="44" y="108" width="392" height="270" rx="22" fill="#FEFFFF" fill-opacity="0.97"/>
+  <circle cx="70" cy="132" r="5" fill="#F781A2"/>
+  <circle cx="86" cy="132" r="5" fill="#FBBF25"/>
+  <circle cx="102" cy="132" r="5" fill="#23B787"/>
+  <rect x="128" y="126" width="140" height="12" rx="6" fill="#EDF3F1"/>
+
+  <!-- Inside Window Wireframe Layout -->
+  <rect x="66" y="160" width="156" height="18" rx="6" fill="#024F47"/>
+  <rect x="66" y="188" width="210" height="10" rx="5" fill="#95A9A6"/>
+  <rect x="66" y="206" width="174" height="10" rx="5" fill="#C7D5D2"/>
+  <rect x="66" y="234" width="96" height="32" rx="16" fill="#024F47"/>
+  <rect x="172" y="234" width="84" height="32" rx="16" stroke="#024F47" stroke-width="1.5"/>
+
+  <!-- Visual Component Block -->
+  <rect x="298" y="160" width="116" height="106" rx="14" fill="#FBFBDC"/>
+  <path d="M356 184L384 213L356 242L328 213L356 184Z" fill="#024F47"/>
+  <path d="M356 198L370 213L356 228L342 213L356 198Z" fill="#FBFBDC"/>
+
+  <!-- Bottom Metrics / Architecture Strip inside Window -->
+  <rect x="66" y="286" width="108" height="68" rx="12" fill="#F4F8F7"/>
+  <rect x="80" y="302" width="44" height="8" rx="4" fill="#024F47"/>
+  <rect x="80" y="318" width="76" height="20" rx="6" fill="#80DEBB" fill-opacity="0.45"/>
+
+  <rect x="186" y="286" width="108" height="68" rx="12" fill="#F4F8F7"/>
+  <rect x="200" y="302" width="52" height="8" rx="4" fill="#024F47"/>
+  <rect x="200" y="318" width="76" height="20" rx="6" fill="#9F82FF" fill-opacity="0.35"/>
+
+  <rect x="306" y="286" width="108" height="68" rx="12" fill="#F4F8F7"/>
+  <rect x="320" y="302" width="48" height="8" rx="4" fill="#024F47"/>
+  <rect x="320" y="318" width="76" height="20" rx="6" fill="#F781A2" fill-opacity="0.35"/>
+
+  <!-- Secondary Mobile & Code Cards -->
+  <rect x="44" y="402" width="184" height="234" rx="22" fill="#1A1B1B"/>
+  <rect x="64" y="426" width="58" height="10" rx="5" fill="#80DEBB"/>
+  <path d="M74 468L62 480L74 492" stroke="#FBFBDC" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M106 468L118 480L106 492" stroke="#FBFBDC" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M95 462L85 498" stroke="#80DEBB" stroke-width="2.5" stroke-linecap="round"/>
+  <rect x="64" y="522" width="140" height="8" rx="4" fill="#FBFBDC" fill-opacity="0.25"/>
+  <rect x="64" y="540" width="112" height="8" rx="4" fill="#FBFBDC" fill-opacity="0.18"/>
+  <rect x="64" y="558" width="128" height="8" rx="4" fill="#80DEBB" fill-opacity="0.35"/>
+  <rect x="64" y="590" width="88" height="24" rx="12" fill="#024F47"/>
+
+  <rect x="248" y="402" width="188" height="234" rx="22" fill="#FBFBDC"/>
+  <rect x="270" y="426" width="144" height="114" rx="14" fill="#024F47"/>
+  <circle cx="342" cy="483" r="28" stroke="#80DEBB" stroke-width="2.5"/>
+  <circle cx="342" cy="483" r="10" fill="#FBFBDC"/>
+  <rect x="270" y="558" width="96" height="12" rx="6" fill="#024F47"/>
+  <rect x="270" y="580" width="132" height="10" rx="5" fill="#024F47" fill-opacity="0.45"/>
+  <rect x="270" y="598" width="104" height="10" rx="5" fill="#024F47" fill-opacity="0.3"/>
+</svg>
