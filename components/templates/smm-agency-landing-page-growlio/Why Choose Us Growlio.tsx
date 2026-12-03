@@ -28,7 +28,7 @@ const Whychooseus = () => {
   }, []);
 
   const scrollToContact = () => {
-    const el = document.querySelector('#contact');
+    const el = document.querySelector('#hire');
     if (el) el.scrollIntoView({ behavior: 'smooth' });
   };
 
@@ -183,16 +183,17 @@ const Whychooseus = () => {
           Every experience starts with understanding the people who will use it — from concept and design to modern development, deployment, and digital products built to evolve alongside your business.
         </motion.p>
 
-        <motion.div 
+        <motion.button
+          type="button"
           className="animated-btn" 
           onClick={scrollToContact}
-          style={{ ...styles.ctaWrapper, position: 'relative', left: 'auto', top: 'auto', marginTop: '40px' }}
+          style={{ ...styles.ctaWrapper, position: 'relative', left: 'auto', top: 'auto', marginTop: '40px', backgroundColor: 'transparent' }}
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: false }}
           transition={{ duration: 0.6 }}
         >
-          <div style={styles.ctaIconBox}>
+          <div style={styles.ctaIconBox} aria-hidden="true">
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FFFEFE" strokeWidth="2">
               <path d="M13 17l5-5-5-5M6 17l5-5-5-5" />
             </svg>
@@ -200,7 +201,7 @@ const Whychooseus = () => {
           <div style={styles.ctaTextBox}>
             <span style={styles.ctaText}>Discuss Your Project</span>
           </div>
-        </motion.div>
+        </motion.button>
 
       </div>
     );
@@ -267,8 +268,13 @@ const Whychooseus = () => {
           </div>
         </div>
 
-        <div className="animated-btn" style={styles.ctaWrapper} onClick={scrollToContact}>
-          <div style={styles.ctaIconBox}>
+        <button
+          type="button"
+          className="animated-btn"
+          style={{ ...styles.ctaWrapper, backgroundColor: 'transparent' }}
+          onClick={scrollToContact}
+        >
+          <div style={styles.ctaIconBox} aria-hidden="true">
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FFFEFE" strokeWidth="2">
               <path d="M13 17l5-5-5-5M6 17l5-5-5-5" />
             </svg>
@@ -276,7 +282,7 @@ const Whychooseus = () => {
           <div style={styles.ctaTextBox}>
             <span style={styles.ctaText}>Discuss Your Project</span>
           </div>
-        </div>
+        </button>
 
         <div style={styles.rightColumn}>
           <div style={styles.pillRow}>

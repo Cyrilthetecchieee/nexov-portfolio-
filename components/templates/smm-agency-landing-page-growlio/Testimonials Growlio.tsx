@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
+import { toolsStack, hardwareSetup } from '@/data/tools';
 
 const Testimonials = () => {
   const [scale, setScale] = useState(1);
@@ -42,117 +43,35 @@ const Testimonials = () => {
     })
   };
 
+  const slotStyles = [
+    { id: '61', labelSize: '26px', badgeSize: '50px', fontSize: '22px' },
+    { id: '62', labelSize: '28px', badgeSize: '54px', fontSize: '24px' },
+    { id: '63', labelSize: '20px', badgeSize: '38px', fontSize: '18px' },
+    { id: '64', labelSize: '14px', badgeSize: '26px', fontSize: '14px' },
+    { id: '65', labelSize: '18px', badgeSize: '30px', fontSize: '15px' },
+    { id: '66', labelSize: '15px', badgeSize: '28px', fontSize: '14px' },
+    { id: '67', labelSize: '13px', badgeSize: '22px', fontSize: '13px' },
+    { id: '68', labelSize: '12px', badgeSize: '20px', fontSize: '12px' },
+    { id: '69', labelSize: '10px', badgeSize: '16px', fontSize: '11px' },
+  ];
+
   const techCircles = [
-    {
-      id: '61',
-      name: 'Next.js',
-      badge: 'N',
-      bg: '#FFFFFF',
-      fg: '#024F47',
-      labelSize: '30px',
-      badgeSize: '54px',
-      text: 'Modern Web Applications & App Router',
-      fontSize: '24px'
-    },
-    {
-      id: '62',
-      name: 'React & Native',
-      badge: '⚛',
-      bg: '#024F47',
-      fg: '#FBFBDC',
-      labelSize: '28px',
-      badgeSize: '58px',
-      text: 'Interactive Web & Cross-Platform UI',
-      fontSize: '26px'
-    },
-    {
-      id: '63',
-      name: 'TypeScript & JS',
-      badge: 'TS',
-      bg: '#1A1B1B',
-      fg: '#FBFBDC',
-      labelSize: '20px',
-      badgeSize: '38px',
-      text: 'Type-Safe Frontend & Full Stack Logic',
-      fontSize: '20px'
-    },
-    {
-      id: '64',
-      name: 'Tailwind & CSS',
-      badge: 'TW',
-      bg: '#FFFFFF',
-      fg: '#024F47',
-      labelSize: '16px',
-      badgeSize: '28px',
-      text: 'HTML, CSS & Responsive Styling',
-      fontSize: '16px'
-    },
-    {
-      id: '65',
-      name: 'Node.js',
-      badge: 'JS',
-      bg: '#034E46',
-      fg: '#FBFBDC',
-      labelSize: '18px',
-      badgeSize: '30px',
-      text: 'Scalable Backend & REST APIs',
-      fontSize: '16px'
-    },
-    {
-      id: '66',
-      name: 'PostgreSQL',
-      badge: 'DB',
-      bg: '#FFFFFF',
-      fg: '#024F47',
-      labelSize: '17px',
-      badgeSize: '28px',
-      text: 'Relational Data & Prisma ORM',
-      fontSize: '16px'
-    },
-    {
-      id: '70',
-      name: 'Prisma',
-      badge: '▲',
-      bg: '#1A1B1B',
-      fg: '#80DEBB',
-      labelSize: '15px',
-      badgeSize: '24px',
-      text: 'Modern Database Integration',
-      fontSize: '14px'
-    },
-    {
-      id: '67',
-      name: 'Flutter',
-      badge: 'FL',
-      bg: '#FFFFFF',
-      fg: '#024F47',
-      labelSize: '18px',
-      badgeSize: '28px',
-      text: 'Multi-Platform Mobile Apps',
-      fontSize: '16px'
-    },
-    {
-      id: '68',
-      name: 'Figma',
-      badge: 'UI',
-      bg: '#F781A2',
-      fg: '#FFFFFF',
-      labelSize: '17px',
-      badgeSize: '26px',
-      text: 'UI/UX Design & Prototyping',
-      fontSize: '14px'
-    },
-    {
-      id: '69',
-      name: 'Swift & Vercel',
-      badge: '⚡',
-      bg: '#024F47',
-      fg: '#FBFBDC',
-      labelSize: '11px',
-      badgeSize: '20px',
-      text: 'Native iOS & Cloud Deploy',
-      fontSize: '12px'
-    }
+    ...toolsStack.map((item, idx) => ({
+      ...slotStyles[idx],
+      name: item.tool,
+      badge: item.badge,
+      bg: item.bg,
+      fg: item.fg,
+      text: `${item.type} · ${item.use}`,
+    })),
+    ...hardwareSetup.map((hw, idx) => ({
+      ...slotStyles[toolsStack.length + idx],
+      name: hw.name,
+      badge: idx === 0 ? 'HW' : idx === 1 ? '2K' : 'OS',
+      bg: idx === 1 ? '#FFFFFF' : '#1A1B1B',
+      fg: idx === 1 ? '#024F47' : '#80DEBB',
+      text: hw.specs,
+    })),
   ];
 
   return (

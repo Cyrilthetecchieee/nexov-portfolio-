@@ -106,7 +106,7 @@ const Card2Design = () => (
 const Card3Design = () => (
   <div style={{ position: 'relative', width: '100%', height: '100%', background: 'linear-gradient(135deg, #FEF1F5 0%, #FFE5E1 100%)', overflow: 'hidden', display: 'flex', justifyContent: 'center', alignItems: 'center' }}>
     {/* Mobile Device Frame */}
-    <div style={{ width: '190px', height: '368px', backgroundColor: '#1E293B', borderRadius: '28px', padding: '10px', boxShadow: '0 20px 40px rgba(0,0,0,0.14)', display: 'flex', flexDirection: 'column', zIndex: 10 }}>
+    <div style={{ width: '180px', height: '88%', maxHeight: '350px', backgroundColor: '#1E293B', borderRadius: '28px', padding: '10px', boxShadow: '0 20px 40px rgba(0,0,0,0.14)', display: 'flex', flexDirection: 'column', zIndex: 10 }}>
       <div style={{ flex: 1, backgroundColor: '#FFFFFF', borderRadius: '20px', padding: '14px', display: 'flex', flexDirection: 'column', gap: '10px' }}>
         <div style={{ width: '48px', height: '5px', borderRadius: '3px', backgroundColor: '#E2E8F0', alignSelf: 'center' }} />
         <div style={{ height: '96px', borderRadius: '14px', backgroundColor: '#024F47', padding: '12px', display: 'flex', flexDirection: 'column', justifyContent: 'flex-end' }}>
@@ -302,7 +302,7 @@ const Services = () => {
 
   if (isMobile) {
     return (
-      <div id="services" style={{ width: '100%', backgroundColor: '#FBFBDC', padding: '60px 20px', boxSizing: 'border-box' }}>
+      <div id="services" style={{ width: '100%', backgroundColor: '#FBFBDC', padding: '60px 20px 32px', boxSizing: 'border-box' }}>
         <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '20px', marginBottom: '60px' }}>
           <div style={styles.pillRow}>
             <div style={styles.pillSquare}></div>

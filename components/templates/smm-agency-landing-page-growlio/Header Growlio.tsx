@@ -1,7 +1,9 @@
 "use client";
 
 import React, { useState, useEffect } from 'react';
+import Link from 'next/link';
 import { motion } from 'framer-motion';
+import { siteConfig, heroContent } from '@/data/site';
 
 const svgUrls = [
   '/icons/1.svg',
@@ -12,7 +14,7 @@ const svgUrls = [
   '/icons/6.svg',
   '/icons/7.svg',
   '/icons/8.svg',
-  '/icons/9.svg'
+  '/icons/9.svg',
 ];
 
 const socialIcons = [
@@ -42,17 +44,12 @@ const socialIcons = [
   { rotate: '15.2deg', left: '1550px', top: '284px' },
   { rotate: '15.2deg', left: '1626px', top: '309px' },
   { rotate: '15.2deg', left: '1702px', top: '334px' },
-  { rotate: '15.2deg', left: '1778px', top: '359px' }
+  { rotate: '15.2deg', left: '1778px', top: '359px' },
 ].map((icon, idx) => ({ ...icon, url: svgUrls[idx % 9] }));
 
-const navLinks = [
-  { label: 'Home', target: '#home' },
-  { label: 'About', target: '#about' },
-  { label: 'Services', target: '#services' },
-  { label: 'Work', target: '#work' }
-];
-
-const scrollToSection = (selector: string) => {
+const scrollToSection = (href: string) => {
+  const hashIndex = href.indexOf('#');
+  const selector = hashIndex >= 0 ? href.slice(hashIndex) : href;
   const el = document.querySelector(selector);
   if (el) {
     el.scrollIntoView({ behavior: 'smooth' });
@@ -68,14 +65,14 @@ const Header = () => {
     const handleResize = () => {
       const mobile = window.innerWidth <= 768;
       setIsMobile(mobile);
-      
+
       if (mobile) {
         setScale(1);
       } else {
-        const availableWidth = window.innerWidth - 160; 
+        const availableWidth = window.innerWidth - 160;
         let newScale = availableWidth / 1440;
         const availableHeight = window.innerHeight;
-        const heightScale = availableHeight / 805; 
+        const heightScale = availableHeight / 805;
         newScale = Math.min(newScale, heightScale);
         setScale(newScale);
       }
@@ -87,11 +84,22 @@ const Header = () => {
   }, []);
 
   return (
-    <div id="home" style={isMobile ? { ...styles.fullWidthWrapper, height: 'auto', minHeight: '100vh', padding: '20px', boxSizing: 'border-box', position: 'relative' } : styles.fullWidthWrapper}>
+    <header
+      id="home"
+      style={
+        isMobile
+          ? {
+              ...styles.fullWidthWrapper,
+              height: 'auto',
+              minHeight: '100vh',
+              padding: '20px',
+              boxSizing: 'border-box',
+              position: 'relative',
+            }
+          : styles.fullWidthWrapper
+      }
+    >
       <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&display=swap');
-        @import url('https://fonts.googleapis.com/css2?family=Goudy+Bookletter+1911&display=swap');
-        
         .cta-btn:hover {
           opacity: 0.9;
         }
@@ -105,6 +113,7 @@ const Header = () => {
 
         .nav-item {
           cursor: pointer;
+          text-decoration: none;
         }
         
         .nav-item span {
@@ -116,138 +125,206 @@ const Header = () => {
         }
       `}</style>
 
-      <div style={isMobile ? {
-        width: '100%',
-        display: 'flex',
-        flexDirection: 'column',
-        alignItems: 'center'
-      } : { ...styles.container, transform: `scale(${scale})` }}>
-        
+      <div
+        style={
+          isMobile
+            ? {
+                width: '100%',
+                display: 'flex',
+                flexDirection: 'column',
+                alignItems: 'center',
+              }
+            : { ...styles.container, transform: `scale(${scale})` }
+        }
+      >
         {/* Navigation Bar */}
-        <div style={isMobile ? {
-          display: 'flex',
-          position: 'absolute',
-          top: 0,
-          left: 0,
-          width: '100%',
-          padding: '20px',
-          justifyContent: 'space-between',
-          alignItems: 'center',
-          boxSizing: 'border-box',
-          zIndex: 50,
-          backgroundColor: isMenuOpen ? '#FBFBDC' : 'transparent'
-        } : styles.navBar}>
-          <div style={styles.logoGroup} onClick={() => scrollToSection('#home')}>
-            <svg width="22" height="20" viewBox="0 0 22 20" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <path d="M11 0L21.3923 10L11 20L0.607696 10L11 0Z" fill="#024F47"/>
-              <path d="M11 4.5L16.5 10L11 15.5L5.5 10L11 4.5Z" fill="#FBFBDC"/>
+        <nav
+          aria-label="Primary Navigation"
+          style={
+            isMobile
+              ? {
+                  display: 'flex',
+                  position: 'absolute',
+                  top: 0,
+                  left: 0,
+                  width: '100%',
+                  padding: '20px',
+                  justifyContent: 'space-between',
+                  alignItems: 'center',
+                  boxSizing: 'border-box',
+                  zIndex: 50,
+                  backgroundColor: isMenuOpen ? '#FBFBDC' : 'transparent',
+                }
+              : styles.navBar
+          }
+        >
+          <Link href="/" style={{ ...styles.logoGroup, textDecoration: 'none' }}>
+            <svg width="22" height="20" viewBox="0 0 22 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M11 0L21.3923 10L11 20L0.607696 10L11 0Z" fill="#024F47" />
+              <path d="M11 4.5L16.5 10L11 15.5L5.5 10L11 4.5Z" fill="#FBFBDC" />
             </svg>
-            <span style={styles.logoText}>NEXOV</span>
-          </div>
+            <span style={styles.logoText}>{siteConfig.logoText}</span>
+          </Link>
 
           {!isMobile && (
             <div style={styles.menuGroup}>
-              {navLinks.map((item, idx) => (
-                <div key={idx} style={styles.menuItem} className="nav-item" onClick={() => scrollToSection(item.target)}>
-                  <div style={styles.menuDot}></div>
+              {siteConfig.navLinks.map((item) => (
+                <a
+                  key={item.label}
+                  href={item.href}
+                  style={styles.menuItem}
+                  className="nav-item"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    scrollToSection(item.href);
+                  }}
+                >
+                  <div style={styles.menuDot} aria-hidden="true"></div>
                   <span style={styles.menuText}>{item.label}</span>
-                </div>
+                </a>
               ))}
             </div>
           )}
 
           {isMobile ? (
-            <div style={{ cursor: 'pointer', padding: '8px' }} onClick={() => setIsMenuOpen(!isMenuOpen)}>
-              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#024F47" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+            <button
+              type="button"
+              aria-label={isMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+              aria-expanded={isMenuOpen}
+              style={{
+                cursor: 'pointer',
+                padding: '8px',
+                background: 'transparent',
+                border: 'none',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+              }}
+              onClick={() => setIsMenuOpen(!isMenuOpen)}
+            >
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#024F47" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                 <line x1="4" y1="12" x2="20" y2="12"></line>
                 <line x1="4" y1="6" x2="20" y2="6"></line>
                 <line x1="4" y1="18" x2="20" y2="18"></line>
               </svg>
-            </div>
+            </button>
           ) : (
-            <div style={styles.startProject} className="nav-item" onClick={() => scrollToSection('#contact')}>
-              <div style={{ ...styles.menuDot, backgroundColor: '#024F47' }}></div>
-              <span style={styles.startProjectText}>Start a Project</span>
-              <div style={{ ...styles.menuDot, backgroundColor: '#024F47' }}></div>
-            </div>
+            <a
+              href={siteConfig.navCta.href}
+              style={styles.startProject}
+              className="nav-item"
+              onClick={(e) => {
+                e.preventDefault();
+                scrollToSection(siteConfig.navCta.href);
+              }}
+            >
+              <div style={{ ...styles.menuDot, backgroundColor: '#024F47' }} aria-hidden="true"></div>
+              <span style={styles.startProjectText}>{siteConfig.navCta.label}</span>
+              <div style={{ ...styles.menuDot, backgroundColor: '#024F47' }} aria-hidden="true"></div>
+            </a>
           )}
 
           {/* Mobile Dropdown Menu */}
           {isMobile && isMenuOpen && (
-            <div style={{
-              position: 'absolute',
-              top: '72px',
-              left: 0,
-              width: '100%',
-              backgroundColor: '#FBFBDC',
-              display: 'flex',
-              flexDirection: 'column',
-              padding: '20px',
-              gap: '24px',
-              boxSizing: 'border-box',
-              borderBottom: '1px solid rgba(3, 79, 70, 0.1)',
-              boxShadow: '0 10px 15px -3px rgba(0,0,0,0.05)'
-            }}>
-              {navLinks.map((item, idx) => (
-                <div
-                  key={idx}
-                  style={{ display: 'flex', alignItems: 'center', gap: '12px', cursor: 'pointer' }}
-                  onClick={() => {
+            <div
+              style={{
+                position: 'absolute',
+                top: '72px',
+                left: 0,
+                width: '100%',
+                backgroundColor: '#FBFBDC',
+                display: 'flex',
+                flexDirection: 'column',
+                padding: '20px',
+                gap: '24px',
+                boxSizing: 'border-box',
+                borderBottom: '1px solid rgba(3, 79, 70, 0.1)',
+                boxShadow: '0 10px 15px -3px rgba(0,0,0,0.05)',
+              }}
+            >
+              {siteConfig.navLinks.map((item) => (
+                <a
+                  key={item.label}
+                  href={item.href}
+                  style={{ display: 'flex', alignItems: 'center', gap: '12px', cursor: 'pointer', textDecoration: 'none' }}
+                  onClick={(e) => {
+                    e.preventDefault();
                     setIsMenuOpen(false);
-                    scrollToSection(item.target);
+                    scrollToSection(item.href);
                   }}
                 >
-                  <div style={{ width: '6px', height: '6px', backgroundColor: '#024F47', borderRadius: '50%' }}></div>
+                  <div style={{ width: '6px', height: '6px', backgroundColor: '#024F47', borderRadius: '50%' }} aria-hidden="true"></div>
                   <span style={{ fontFamily: 'Inter Tight', fontSize: '18px', fontWeight: 500, color: '#024F47' }}>{item.label}</span>
-                </div>
+                </a>
               ))}
-              <div
-                style={{ ...styles.startProject, alignSelf: 'flex-start', marginTop: '10px' }}
-                onClick={() => {
+              <a
+                href={siteConfig.navCta.href}
+                style={{ ...styles.startProject, alignSelf: 'flex-start', marginTop: '10px', textDecoration: 'none' }}
+                onClick={(e) => {
+                  e.preventDefault();
                   setIsMenuOpen(false);
-                  scrollToSection('#contact');
+                  scrollToSection(siteConfig.navCta.href);
                 }}
               >
-                <span style={styles.startProjectText}>Start a Project</span>
-              </div>
+                <div style={{ ...styles.menuDot, backgroundColor: '#024F47' }} aria-hidden="true"></div>
+                <span style={styles.startProjectText}>{siteConfig.navCta.label}</span>
+              </a>
             </div>
           )}
-        </div>
+        </nav>
 
         {/* Hero Content */}
-        <div style={isMobile ? {
-          display: 'flex',
-          flexDirection: 'column',
-          alignItems: 'center',
-          textAlign: 'center',
-          gap: '20px',
-          width: '100%',
-          paddingTop: '112px',
-          zIndex: 20
-        } : styles.heroContent}>
-          <motion.h1 
-            style={isMobile ? {
-              fontFamily: "'Goudy Bookletter 1911', serif",
-              fontWeight: 400,
-              fontSize: '44px',
-              lineHeight: '1.1',
-              color: '#024F47'
-            } : styles.heroTitle}
+        <div
+          style={
+            isMobile
+              ? {
+                  display: 'flex',
+                  flexDirection: 'column',
+                  alignItems: 'center',
+                  textAlign: 'center',
+                  gap: '18px',
+                  width: '100%',
+                  paddingTop: '104px',
+                  paddingBottom: '28px',
+                  zIndex: 20,
+                }
+              : styles.heroContent
+          }
+        >
+          {/* Eyebrow */}
+          <div style={styles.eyebrowRow}>
+            <div style={styles.eyebrowSquare} aria-hidden="true"></div>
+            <span style={styles.eyebrowText}>{heroContent.eyebrow}</span>
+          </div>
+
+          <motion.h1
+            style={
+              isMobile
+                ? {
+                    fontFamily: "'Goudy Old Style', 'Goudy Bookletter 1911', serif",
+                    fontWeight: 700,
+                    fontSize: '44px',
+                    lineHeight: '1.08',
+                    color: '#024F47',
+                    margin: 0,
+                  }
+                : styles.heroTitle
+            }
             initial="hidden"
             whileInView="visible"
-            viewport={{ once: false, amount: 0.5 }}
+            viewport={{ once: true, amount: 0.5 }}
             variants={{
               visible: { transition: { staggerChildren: 0.08 } },
-              hidden: {}
+              hidden: {},
             }}
           >
-            {"Ideas Into Digital Experiences.".split(" ").map((word, i, arr) => (
+            {heroContent.heading.split(' ').map((word, i, arr) => (
               <React.Fragment key={i}>
                 <span style={{ overflow: 'hidden', display: 'inline-flex', verticalAlign: 'top' }}>
                   <motion.span
                     variants={{
                       hidden: { y: '-100%', opacity: 0 },
-                      visible: { y: 0, opacity: 1, transition: { duration: 0.6, ease: [0.22, 1, 0.36, 1] } }
+                      visible: { y: 0, opacity: 1, transition: { duration: 0.6, ease: [0.22, 1, 0.36, 1] } },
                     }}
                   >
                     {word}
@@ -257,30 +334,36 @@ const Header = () => {
               </React.Fragment>
             ))}
           </motion.h1>
-          <motion.p 
-            style={isMobile ? {
-              fontFamily: "'Inter Tight', sans-serif",
-              fontWeight: 500,
-              fontSize: '16px',
-              lineHeight: '1.5',
-              color: '#024F47',
-              opacity: 0.8
-            } : styles.heroSubtitle}
+
+          <motion.p
+            style={
+              isMobile
+                ? {
+                    fontFamily: "'Inter Tight', sans-serif",
+                    fontWeight: 500,
+                    fontSize: '16px',
+                    lineHeight: '1.5',
+                    color: '#024F47',
+                    margin: 0,
+                    maxWidth: '520px',
+                  }
+                : styles.heroSubtitle
+            }
             initial="hidden"
             whileInView="visible"
-            viewport={{ once: false, amount: 0.5 }}
+            viewport={{ once: true, amount: 0.5 }}
             variants={{
-              visible: { transition: { staggerChildren: 0.02, delayChildren: 0.3 } },
-              hidden: {}
+              visible: { transition: { staggerChildren: 0.02, delayChildren: 0.25 } },
+              hidden: {},
             }}
           >
-            {"From intuitive interfaces to powerful digital products, NEXOV transforms ideas into modern, scalable, and meaningful experiences.".split(" ").map((word, i, arr) => (
+            {heroContent.subheading.split(' ').map((word, i, arr) => (
               <React.Fragment key={i}>
                 <span style={{ overflow: 'hidden', display: 'inline-flex', verticalAlign: 'top' }}>
                   <motion.span
                     variants={{
                       hidden: { y: '-100%', opacity: 0 },
-                      visible: { y: 0, opacity: 1, transition: { duration: 0.5, ease: [0.22, 1, 0.36, 1] } }
+                      visible: { y: 0, opacity: 1, transition: { duration: 0.5, ease: [0.22, 1, 0.36, 1] } },
                     }}
                   >
                     {word}
@@ -290,36 +373,99 @@ const Header = () => {
               </React.Fragment>
             ))}
           </motion.p>
+
+          {/* Hero CTA Buttons */}
           <div
-            className="animated-btn"
-            style={isMobile ? { ...styles.ctaWrapper, marginTop: 0 } : styles.ctaWrapper}
-            onClick={() => scrollToSection('#contact')}
+            style={
+              isMobile
+                ? {
+                    display: 'flex',
+                    flexWrap: 'wrap',
+                    justifyContent: 'center',
+                    alignItems: 'center',
+                    gap: '12px',
+                    marginTop: '4px',
+                  }
+                : styles.heroButtonsRow
+            }
           >
-            <div style={styles.ctaIconCircle}>
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <path d="M6 5L13 12L6 19" stroke="white" strokeWidth="2.5" strokeLinecap="square" strokeDasharray="4 5" />
-                <path d="M13 5L20 12L13 19" stroke="white" strokeWidth="2.5" strokeLinecap="square" strokeDasharray="4 5" />
-              </svg>
-            </div>
-            <div style={styles.ctaTextPill}>
-              <span style={styles.ctaText}>Start a Project</span>
-            </div>
+            <a
+              href={heroContent.primaryCta.href}
+              className="animated-btn"
+              style={isMobile ? { ...styles.ctaWrapper, marginTop: 0, textDecoration: 'none' } : { ...styles.ctaWrapper, textDecoration: 'none' }}
+              onClick={(e) => {
+                e.preventDefault();
+                scrollToSection(heroContent.primaryCta.href);
+              }}
+            >
+              <div style={styles.ctaIconCircle} aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M6 5L13 12L6 19" stroke="white" strokeWidth="2.5" strokeLinecap="square" strokeDasharray="4 5" />
+                  <path d="M13 5L20 12L13 19" stroke="white" strokeWidth="2.5" strokeLinecap="square" strokeDasharray="4 5" />
+                </svg>
+              </div>
+              <div style={styles.ctaTextPill}>
+                <span style={styles.ctaText}>{heroContent.primaryCta.label}</span>
+              </div>
+            </a>
+
+            <a
+              href={heroContent.secondaryCta.href}
+              className="animated-btn"
+              style={styles.secondaryCtaWrapper}
+              onClick={(e) => {
+                e.preventDefault();
+                scrollToSection(heroContent.secondaryCta.href);
+              }}
+            >
+              <span style={styles.secondaryCtaText}>{heroContent.secondaryCta.label}</span>
+            </a>
+          </div>
+
+          {/* 3 Highlight Cards */}
+          <div
+            style={
+              isMobile
+                ? {
+                    display: 'grid',
+                    gridTemplateColumns: 'repeat(auto-fit, minmax(175px, 1fr))',
+                    gap: '12px',
+                    width: '100%',
+                    marginTop: '8px',
+                    textAlign: 'left',
+                  }
+                : styles.highlightsGrid
+            }
+          >
+            {heroContent.highlights.map((card) => (
+              <div key={card.title} style={styles.highlightCard}>
+                <div style={styles.highlightTopRow}>
+                  <span style={styles.highlightTitle}>{card.title}</span>
+                  <span style={styles.highlightRating} aria-label={`Rated ${card.rating} out of 5`}>
+                    ★ {card.rating}
+                  </span>
+                </div>
+                <p style={styles.highlightSub}>{card.subtitle}</p>
+              </div>
+            ))}
           </div>
         </div>
 
         {/* Curved Technology & Capability Icons - Hidden on Mobile */}
         {!isMobile && (
-          <motion.div style={styles.iconsContainer}
+          <motion.div
+            style={styles.iconsContainer}
             initial={{ y: 200, opacity: 0 }}
             whileInView={{ y: 0, opacity: 1 }}
             viewport={{ once: true }}
             transition={{ duration: 0.8, delay: 0.6, ease: [0.22, 1, 0.36, 1] }}
+            aria-hidden="true"
           >
             {socialIcons.map((icon, idx) => {
               const N = socialIcons.length;
-              const startIdx = idx + 1; 
+              const startIdx = idx + 1;
 
-              const getSequence = (arr: any[], sIdx: number) => {
+              const getSequence = (arr: (number | string)[], sIdx: number) => {
                 const seq = [];
                 for (let i = 0; i <= arr.length; i++) {
                   seq.push(arr[(sIdx + i) % arr.length]);
@@ -327,20 +473,29 @@ const Header = () => {
                 return seq;
               };
 
-              const xSeq = getSequence(socialIcons.map(s => parseInt(s.left)), startIdx);
-              const ySeq = getSequence(socialIcons.map(s => parseInt(s.top)), startIdx);
-              const rotateSeq = getSequence(socialIcons.map(s => s.rotate), startIdx);
+              const xSeq = getSequence(
+                socialIcons.map((s) => parseInt(s.left, 10)),
+                startIdx
+              );
+              const ySeq = getSequence(
+                socialIcons.map((s) => parseInt(s.top, 10)),
+                startIdx
+              );
+              const rotateSeq = getSequence(
+                socialIcons.map((s) => s.rotate),
+                startIdx
+              );
 
               const segments = socialIcons.map((p1, i) => {
                 if (i === N - 1) return 0.0001;
                 const p2 = socialIcons[i + 1];
-                const dx = parseInt(p2.left) - parseInt(p1.left);
-                const dy = parseInt(p2.top) - parseInt(p1.top);
+                const dx = parseInt(p2.left, 10) - parseInt(p1.left, 10);
+                const dy = parseInt(p2.top, 10) - parseInt(p1.top, 10);
                 return Math.sqrt(dx * dx + dy * dy);
               });
-              
+
               const totalDistance = segments.reduce((sum, val) => sum + val, 0);
-              const segmentTimes = segments.map(d => d / totalDistance);
+              const segmentTimes = segments.map((d) => d / totalDistance);
 
               const times = [0];
               let currentTime = 0;
@@ -353,25 +508,27 @@ const Header = () => {
               times[times.length - 1] = 1;
 
               return (
-                <motion.div key={idx} style={{
-                  position: 'absolute',
-                  left: 0,
-                  top: 0,
-                  width: '70.44px',
-                  height: '70.44px',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  zIndex: 10,
-                  opacity: 1
-                }}
-                animate={{ x: xSeq, y: ySeq, rotate: rotateSeq, opacity: 1 }}
-                transition={{ duration: 40, repeat: Infinity, ease: "linear", times: times }}
+                <motion.div
+                  key={idx}
+                  style={{
+                    position: 'absolute',
+                    left: 0,
+                    top: 0,
+                    width: '70.44px',
+                    height: '70.44px',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    zIndex: 10,
+                    opacity: 1,
+                  }}
+                  animate={{ x: xSeq, y: ySeq, rotate: rotateSeq, opacity: 1 }}
+                  transition={{ duration: 40, repeat: Infinity, ease: 'linear', times: times }}
                 >
-                  <img 
-                    src={icon.url} 
-                    alt={`NEXOV Capability ${idx + 1}`}
-                    style={{ width: '100%', height: '100%', objectFit: 'contain' }} 
+                  <img
+                    src={icon.url}
+                    alt=""
+                    style={{ width: '100%', height: '100%', objectFit: 'contain' }}
                   />
                 </motion.div>
               );
@@ -380,44 +537,55 @@ const Header = () => {
         )}
 
         {/* Hero Visual Container */}
-        <motion.div style={isMobile ? {
-          width: '100%',
-          height: '400px',
-          backgroundColor: '#024F47',
-          borderRadius: '24px',
-          overflow: 'hidden',
-          position: 'relative'
-        } : styles.heroImageContainer}
+        <motion.div
+          style={
+            isMobile
+              ? {
+                  width: '100%',
+                  maxWidth: '460px',
+                  aspectRatio: '480 / 680',
+                  backgroundColor: '#024F47',
+                  borderRadius: '24px',
+                  overflow: 'hidden',
+                  position: 'relative',
+                }
+              : styles.heroImageContainer
+          }
           initial={{ y: 100, opacity: 0 }}
           whileInView={{ y: 0, opacity: 1 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.8, delay: 1.0, ease: [0.22, 1, 0.36, 1] }}
+          transition={{ duration: 0.8, delay: 0.6, ease: [0.22, 1, 0.36, 1] }}
         >
-          <div style={isMobile ? {
-            display: 'flex',
-            flexDirection: 'row',
-            justifyContent: 'center',
-            alignItems: 'center',
-            padding: '6px 12px',
-            position: 'absolute',
-            right: '12px',
-            top: '12px',
-            backgroundColor: '#FFFEFE',
-            borderRadius: '999px',
-            zIndex: 20,
-            boxShadow: '0 4px 12px rgba(0,0,0,0.08)'
-          } : styles.viewsBadge}>
-            <span style={styles.viewsText}>Digital Product Studio</span>
+          <div
+            style={
+              isMobile
+                ? {
+                    display: 'flex',
+                    flexDirection: 'row',
+                    justifyContent: 'center',
+                    alignItems: 'center',
+                    padding: '6px 12px',
+                    position: 'absolute',
+                    right: '12px',
+                    top: '12px',
+                    backgroundColor: '#FFFEFE',
+                    borderRadius: '999px',
+                    zIndex: 20,
+                    boxShadow: '0 4px 12px rgba(0,0,0,0.08)',
+                  }
+                : styles.viewsBadge
+            }
+          >
+            <span style={styles.viewsText}>{siteConfig.descriptor}</span>
           </div>
-          <img 
+          <img
             src="/visuals/hero-showcase.svg"
-            alt="NEXOV Digital Product Development Studio"
-            style={isMobile ? { ...styles.heroImage, borderRadius: 'inherit' } : styles.heroImage} 
+            alt="NEXOV digital product and full-stack interface showcase"
+            style={isMobile ? { ...styles.heroImage, borderRadius: 'inherit' } : styles.heroImage}
           />
         </motion.div>
-
       </div>
-    </div>
+    </header>
   );
 };
 
@@ -436,7 +604,7 @@ const styles: Record<string, React.CSSProperties> = {
     height: '805px',
     position: 'relative',
     transformOrigin: 'center center',
-    flexShrink: 0, 
+    flexShrink: 0,
   },
   navBar: {
     display: 'flex',
@@ -455,14 +623,15 @@ const styles: Record<string, React.CSSProperties> = {
     flexDirection: 'row',
     alignItems: 'center',
     gap: '8px',
-    cursor: 'pointer'
+    cursor: 'pointer',
   },
   logoText: {
     fontFamily: "'Inter Tight', sans-serif",
     fontWeight: 600,
     fontSize: '22px',
-    textTransform: 'capitalize',
+    textTransform: 'uppercase',
     color: '#010101',
+    letterSpacing: '0.02em',
   },
   menuGroup: {
     display: 'flex',
@@ -471,7 +640,7 @@ const styles: Record<string, React.CSSProperties> = {
     gap: '32px',
     position: 'absolute',
     left: '50%',
-    transform: 'translateX(-50%)'
+    transform: 'translateX(-50%)',
   },
   menuItem: {
     display: 'flex',
@@ -479,7 +648,8 @@ const styles: Record<string, React.CSSProperties> = {
     alignItems: 'center',
     gap: '8px',
     cursor: 'pointer',
-    transition: 'opacity 0.2s'
+    transition: 'opacity 0.2s',
+    textDecoration: 'none',
   },
   menuDot: {
     width: '6px',
@@ -499,7 +669,8 @@ const styles: Record<string, React.CSSProperties> = {
     alignItems: 'center',
     gap: '8px',
     cursor: 'pointer',
-    transition: 'opacity 0.2s'
+    transition: 'opacity 0.2s',
+    textDecoration: 'none',
   },
   startProjectText: {
     fontFamily: "'Inter Tight', sans-serif",
@@ -511,75 +682,165 @@ const styles: Record<string, React.CSSProperties> = {
     display: 'flex',
     flexDirection: 'column',
     alignItems: 'flex-start',
-    gap: '32px',
+    gap: '14px',
     position: 'absolute',
-    width: '640px',
+    width: '700px',
     left: '0px',
-    top: '160px',
-    zIndex: 20
+    top: '94px',
+    zIndex: 20,
+  },
+  eyebrowRow: {
+    display: 'inline-flex',
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: '8px',
+  },
+  eyebrowSquare: {
+    width: '8px',
+    height: '8px',
+    backgroundColor: '#024F47',
+    borderRadius: '2px',
+  },
+  eyebrowText: {
+    fontFamily: "'Inter Tight', sans-serif",
+    fontWeight: 500,
+    fontSize: '16px',
+    lineHeight: '22px',
+    color: '#024F47',
   },
   heroTitle: {
-    width: '642.76px',
-    height: '240px',
+    width: '700px',
     fontFamily: "'Goudy Old Style', 'Goudy Bookletter 1911', serif",
     fontStyle: 'normal',
     fontWeight: 700,
-    fontSize: '94px',
-    lineHeight: '80px',
+    fontSize: '78px',
+    lineHeight: '76px',
     letterSpacing: '-0.02em',
     color: '#024F47',
-    flex: 'none',
-    order: 0,
-    alignSelf: 'stretch',
-    flexGrow: 0,
     margin: 0,
   },
   heroSubtitle: {
     fontFamily: "'Inter Tight', sans-serif",
     fontWeight: 400,
     fontSize: '18px',
-    lineHeight: '1.6',
+    lineHeight: '1.55',
     color: '#024F47',
     margin: 0,
-    maxWidth: '560px'
+    maxWidth: '520px',
+  },
+  heroButtonsRow: {
+    display: 'flex',
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: '12px',
+    marginTop: '4px',
   },
   ctaWrapper: {
     boxSizing: 'border-box',
     display: 'inline-flex',
     flexDirection: 'row',
     alignItems: 'center',
-    padding: '6px',
-    gap: '8px',
+    padding: '5px',
+    gap: '6px',
     border: '1.5px solid #024F47',
     borderRadius: '100px',
-    marginTop: '10px',
-    cursor: 'pointer'
+    cursor: 'pointer',
   },
   ctaIconCircle: {
-    width: '54px',
-    height: '54px',
+    width: '48px',
+    height: '48px',
     backgroundColor: '#024F47',
     borderRadius: '50%',
     display: 'flex',
     alignItems: 'center',
-    justifyContent: 'center'
+    justifyContent: 'center',
   },
   ctaTextPill: {
-    height: '54px',
-    padding: '0 32px',
+    height: '48px',
+    padding: '0 26px',
     backgroundColor: '#024F47',
     borderRadius: '100px',
     display: 'flex',
     alignItems: 'center',
-    justifyContent: 'center'
+    justifyContent: 'center',
   },
   ctaText: {
     fontFamily: "'Goudy Bookletter 1911', 'Goudy Old Style', serif",
     fontWeight: 700,
-    fontSize: '22px',
+    fontSize: '20px',
     color: '#FFFEFE',
     letterSpacing: '0.01em',
-    whiteSpace: 'nowrap'
+    whiteSpace: 'nowrap',
+  },
+  secondaryCtaWrapper: {
+    boxSizing: 'border-box',
+    display: 'inline-flex',
+    alignItems: 'center',
+    justifyContent: 'center',
+    height: '60px',
+    padding: '0 28px',
+    border: '1.5px solid #024F47',
+    borderRadius: '100px',
+    backgroundColor: '#FFFFFF',
+    textDecoration: 'none',
+    cursor: 'pointer',
+  },
+  secondaryCtaText: {
+    fontFamily: "'Goudy Bookletter 1911', 'Goudy Old Style', serif",
+    fontWeight: 700,
+    fontSize: '20px',
+    color: '#024F47',
+    whiteSpace: 'nowrap',
+  },
+  highlightsGrid: {
+    display: 'grid',
+    gridTemplateColumns: 'repeat(3, 1fr)',
+    gap: '10px',
+    width: '532px',
+    marginTop: '8px',
+  },
+  highlightCard: {
+    backgroundColor: '#FFFFFF',
+    border: '1px solid rgba(2, 79, 71, 0.12)',
+    borderRadius: '16px',
+    padding: '12px 14px',
+    boxSizing: 'border-box',
+    boxShadow: '0 6px 18px rgba(2, 79, 71, 0.05)',
+    display: 'flex',
+    flexDirection: 'column',
+    gap: '4px',
+  },
+  highlightTopRow: {
+    display: 'flex',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    gap: '6px',
+  },
+  highlightTitle: {
+    fontFamily: "'Inter Tight', sans-serif",
+    fontWeight: 600,
+    fontSize: '14px',
+    color: '#024F47',
+    whiteSpace: 'nowrap',
+  },
+  highlightRating: {
+    fontFamily: "'Inter Tight', sans-serif",
+    fontWeight: 600,
+    fontSize: '12px',
+    color: '#024F47',
+    backgroundColor: '#FBFBDC',
+    padding: '2px 7px',
+    borderRadius: '999px',
+    whiteSpace: 'nowrap',
+  },
+  highlightSub: {
+    fontFamily: "'Inter Tight', sans-serif",
+    fontWeight: 400,
+    fontSize: '12px',
+    lineHeight: '1.35',
+    color: '#024F47',
+    opacity: 0.85,
+    margin: 0,
   },
   iconsContainer: {
     position: 'absolute',
@@ -587,7 +848,7 @@ const styles: Record<string, React.CSSProperties> = {
     height: '805px',
     left: '-80px',
     top: '0px',
-    pointerEvents: 'none'
+    pointerEvents: 'none',
   },
   heroImageContainer: {
     position: 'absolute',
@@ -617,14 +878,14 @@ const styles: Record<string, React.CSSProperties> = {
     backgroundColor: '#FFFEFE',
     borderRadius: '999px',
     zIndex: 20,
-    boxShadow: '0 4px 12px rgba(0,0,0,0.08)'
+    boxShadow: '0 4px 12px rgba(0,0,0,0.08)',
   },
   viewsText: {
     fontFamily: "'Inter Tight', sans-serif",
     fontWeight: 600,
     fontSize: '14px',
     color: '#024F47',
-  }
+  },
 };
 
 export default Header;

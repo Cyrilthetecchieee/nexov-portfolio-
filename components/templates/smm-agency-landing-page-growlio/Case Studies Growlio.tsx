@@ -1,12 +1,15 @@
 "use client";
 
 import React, { useState, useEffect, useRef } from 'react';
+import Link from 'next/link';
 import { motion } from 'framer-motion';
+import { projects } from '@/data/projects';
+import { aboutContent } from '@/data/site';
 
 const CaseStudy = () => {
   const [scale, setScale] = useState(1);
   const [activeStudyIndex, setActiveStudyIndex] = useState(0);
-  
+
   const navRef = useRef<HTMLDivElement>(null);
   const [isDragging, setIsDragging] = useState(false);
   const [startX, setStartX] = useState(0);
@@ -33,52 +36,14 @@ const CaseStudy = () => {
     return () => window.removeEventListener('resize', handleResize);
   }, []);
 
-  const caseStudiesData = [
-    {
-      index: '01',
-      name: 'DesignFlow Dashboard',
-      category: 'UI/UX Design',
-      client: 'TechCorp Inc.',
-      year: '2024',
-      summary: 'UI/UX Design engagement crafted for TechCorp Inc., delivered in 2024.',
-      tags: ['UI/UX Design', 'Client: TechCorp Inc.', 'Year: 2024']
-    },
-    {
-      index: '02',
-      name: 'ShopNexov Platform',
-      category: 'E-Commerce',
-      client: 'RetailX Ltd.',
-      year: '2024',
-      summary: 'E-Commerce digital platform developed for RetailX Ltd., delivered in 2024.',
-      tags: ['E-Commerce', 'Client: RetailX Ltd.', 'Year: 2024']
-    },
-    {
-      index: '03',
-      name: 'FitTrack Pro',
-      category: 'Mobile Application',
-      client: 'HealthFirst',
-      year: '2024',
-      summary: 'Mobile Application solution built for HealthFirst, delivered in 2024.',
-      tags: ['Mobile Application', 'Client: HealthFirst', 'Year: 2024']
-    },
-    {
-      index: '04',
-      name: 'Lumina Brand Identity',
-      category: 'Branding',
-      client: 'Lumina Studios',
-      year: '2023',
-      summary: 'Brand identity system created for Lumina Studios, delivered in 2023.',
-      tags: ['Branding', 'Client: Lumina Studios', 'Year: 2023']
-    }
+  const activeData = projects[activeStudyIndex] ?? projects[0];
+  const activeTags = [
+    activeData.category,
+    `Client: ${activeData.client}`,
+    `Year: ${activeData.year}`,
   ];
 
-  const activeData = caseStudiesData[activeStudyIndex];
-
-  const techItems = [
-    'Next.js', 'React', 'TypeScript', 'JavaScript', 'Tailwind CSS',
-    'Node.js', 'PostgreSQL', 'Prisma', 'React Native', 'Flutter',
-    'Swift', 'Figma', 'Vercel'
-  ];
+  const techItems = aboutContent.techLogos;
 
   const renderLogos = () => (
     <>
@@ -111,8 +76,8 @@ const CaseStudy = () => {
     navRef.current.scrollLeft = scrollLeft - walk;
   };
 
-  const scrollToContact = () => {
-    const el = document.querySelector('#contact');
+  const scrollToWorksGrid = () => {
+    const el = document.querySelector('#works-grid');
     if (el) el.scrollIntoView({ behavior: 'smooth' });
   };
 
@@ -139,7 +104,7 @@ const CaseStudy = () => {
         borderRadius: '50%',
         background: 'radial-gradient(circle, rgba(128,222,187,0.2) 0%, rgba(128,222,187,0) 70%)'
       }} />
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', zIndex: 2 }}>
+      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', zIndex: 2, gap: '12px', flexWrap: 'wrap' }}>
         <span style={{
           fontFamily: "'Inter Tight', sans-serif",
           fontSize: '13px',
@@ -159,28 +124,40 @@ const CaseStudy = () => {
           fontWeight: 700,
           color: '#80DEBB'
         }}>
-          Project {study.index}
+          Project {study.number}
         </span>
       </div>
       <div style={{ zIndex: 2 }}>
         <h4 style={{
           margin: 0,
           fontFamily: "'Goudy Old Style', 'Goudy Bookletter 1911', serif",
-          fontSize: isMobile ? '30px' : '44px',
+          fontSize: isMobile ? '28px' : '42px',
           lineHeight: 1.1,
           fontWeight: 700,
           color: '#FEFFFF'
         }}>
-          {study.name}
+          {study.title}
         </h4>
-        <p style={{
-          margin: '8px 0 0 0',
-          fontFamily: "'Inter Tight', sans-serif",
-          fontSize: '15px',
-          color: 'rgba(251, 251, 220, 0.85)'
-        }}>
-          {study.client} · {study.year}
-        </p>
+        <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: '8px', marginTop: '8px' }}>
+          <p style={{
+            margin: 0,
+            fontFamily: "'Inter Tight', sans-serif",
+            fontSize: '15px',
+            color: 'rgba(251, 251, 220, 0.85)'
+          }}>
+            {study.client} · {study.year}
+          </p>
+          <span style={{
+            fontFamily: "'Inter Tight', sans-serif",
+            fontSize: '12px',
+            color: 'rgba(251, 251, 220, 0.72)',
+            backgroundColor: 'rgba(255,255,255,0.1)',
+            padding: '4px 10px',
+            borderRadius: '999px'
+          }}>
+            {study.coverImage}
+          </span>
+        </div>
       </div>
     </div>
   );
@@ -219,9 +196,10 @@ const CaseStudy = () => {
       }}>
         Building Digital Experiences That Move Businesses Forward.
       </h3>
-      <div
+      <button
+        type="button"
         className="animated-btn"
-        onClick={scrollToContact}
+        onClick={scrollToWorksGrid}
         style={{
           display: 'inline-flex',
           alignItems: 'center',
@@ -229,7 +207,8 @@ const CaseStudy = () => {
           gap: '4px',
           border: '1.5px solid #FBFBDC',
           borderRadius: '999px',
-          cursor: 'pointer'
+          cursor: 'pointer',
+          background: 'transparent'
         }}
       >
         <div style={{
@@ -252,17 +231,17 @@ const CaseStudy = () => {
           alignItems: 'center',
           justifyContent: 'center'
         }}>
-          <svg width="10" height="14" viewBox="0 0 9 12" fill="none">
+          <svg width="10" height="14" viewBox="0 0 9 12" fill="none" aria-hidden="true">
             <path d="M1 1L7.5 6L1 11" stroke="#024F47" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" strokeDasharray="2 2"/>
           </svg>
         </div>
-      </div>
+      </button>
     </div>
   );
 
   if (isMobile) {
     return (
-      <div id="work" style={{ width: '100%', backgroundColor: '#FAFBDD', padding: '60px 20px', boxSizing: 'border-box' }}>
+      <section id="works" style={{ width: '100%', backgroundColor: '#FAFBDD', padding: '60px 20px 30px', boxSizing: 'border-box' }}>
         <style>
           {`
             @keyframes scrollMarquee {
@@ -315,12 +294,11 @@ const CaseStudy = () => {
             viewport={{ once: false, amount: 0.5 }}
             transition={{ duration: 0.6, delay: 0.2 }}
           >
-            A selection of digital experiences, applications, and creative solutions developed to solve real-world challenges.
+            Selected UI/UX, web, e-commerce, mobile, and branding projects crafted for ambitious teams.
           </motion.p>
         </div>
 
         <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
-          
           <div 
             ref={navRef}
             style={{ 
@@ -336,22 +314,24 @@ const CaseStudy = () => {
             onMouseUp={handleMouseUp}
             onMouseMove={handleMouseMove}
           >
-            {caseStudiesData.map((pill, index) => {
+            {projects.map((pill, index) => {
               const isActive = index === activeStudyIndex;
               return (
-                <div 
-                  key={index}
+                <button
+                  type="button"
+                  key={pill.id}
                   onClick={() => setActiveStudyIndex(index)}
                   style={{ 
                     ...styles.navPill, 
                     backgroundColor: isActive ? '#034F46' : '#F7F6F6',
                     color: isActive ? '#FFFFFF' : '#034F46',
                     fontSize: '16px',
-                    padding: '8px 16px'
+                    padding: '8px 16px',
+                    border: 'none'
                   }}
                 >
-                  {pill.name}
-                </div>
+                  {pill.title}
+                </button>
               );
             })}
           </div>
@@ -368,48 +348,32 @@ const CaseStudy = () => {
             </div>
 
             <div>
-              <h3 style={{ ...styles.cardLogoText, fontSize: '26px', marginBottom: '12px' }}>{activeData.client}</h3>
-              <motion.div 
-                key={`desc-mobile-${activeStudyIndex}`}
-                style={{ ...styles.cardDescription, fontSize: '16px', lineHeight: '24px', marginBottom: '20px' }}
-                initial="hidden"
-                whileInView="visible"
-                viewport={{ once: false }}
-                variants={{
-                  visible: { transition: { staggerChildren: 0.02 } },
-                  hidden: {}
-                }}
-              >
-                {activeData.summary.split(" ").map((word, i, arr) => (
-                  <React.Fragment key={i}>
-                    <span style={{ overflow: 'hidden', display: 'inline-flex', verticalAlign: 'bottom' }}>
-                      <motion.span
-                        variants={{
-                          hidden: { y: '100%', opacity: 0 },
-                          visible: { y: 0, opacity: 1, transition: { duration: 0.4, ease: [0.22, 1, 0.36, 1] } }
-                        }}
-                      >
-                        {word}
-                      </motion.span>
-                    </span>
-                    {i < arr.length - 1 && ' '}
-                  </React.Fragment>
-                ))}
-              </motion.div>
-              <motion.div 
-                key={`metrics-mobile-${activeStudyIndex}`}
-                style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}
-                initial={{ opacity: 0, y: 10 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: false }}
-                transition={{ duration: 0.4, delay: 0.1 }}
-              >
-                {activeData.tags.map((tag, idx) => (
+              <h3 style={{ ...styles.cardLogoText, fontSize: '26px', marginBottom: '10px' }}>{activeData.client}</h3>
+              <p style={{ ...styles.cardDescription, fontSize: '16px', lineHeight: '24px', marginBottom: '18px' }}>
+                {activeData.shortDescription}
+              </p>
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', marginBottom: '18px' }}>
+                {activeTags.map((tag, idx) => (
                   <div key={idx} style={{ ...styles.metricPill, fontSize: '14px', padding: '6px 12px' }}>
                     <span>{tag}</span>
                   </div>
                 ))}
-              </motion.div>
+              </div>
+              <Link
+                href={`/works/${activeData.slug}`}
+                style={{
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '8px',
+                  fontFamily: "'Inter Tight', sans-serif",
+                  fontWeight: 600,
+                  fontSize: '15px',
+                  color: '#024F47',
+                  textDecoration: 'underline',
+                }}
+              >
+                View Case Study →
+              </Link>
             </div>
           </motion.div>
 
@@ -434,12 +398,12 @@ const CaseStudy = () => {
             {renderShowcaseBanner()}
           </motion.div>
         </div>
-      </div>
+      </section>
     );
   }
 
   return (
-    <div id="work" style={styles.fullWidthWrapper}>
+    <section id="works" style={styles.fullWidthWrapper}>
       <style>
         {`
           @keyframes scrollMarquee {
@@ -500,7 +464,7 @@ const CaseStudy = () => {
               viewport={{ once: false, amount: 0.5 }}
               transition={{ duration: 0.6, delay: 0.2 }}
             >
-              A selection of digital experiences, applications, and creative solutions developed to solve real-world challenges.
+              Selected UI/UX, web, e-commerce, mobile, and branding projects crafted for ambitious teams.
             </motion.p>
           </div>
         </div>
@@ -519,20 +483,22 @@ const CaseStudy = () => {
             onMouseUp={handleMouseUp}
             onMouseMove={handleMouseMove}
           >
-            {caseStudiesData.map((pill, index) => {
+            {projects.map((pill, index) => {
               const isActive = index === activeStudyIndex;
               return (
-                <div 
-                  key={index}
+                <button
+                  type="button"
+                  key={pill.id}
                   onClick={() => setActiveStudyIndex(index)}
                   style={{ 
                     ...styles.navPill, 
                     backgroundColor: isActive ? '#034F46' : '#F7F6F6',
-                    color: isActive ? '#FFFFFF' : '#034F46'
+                    color: isActive ? '#FFFFFF' : '#034F46',
+                    border: 'none'
                   }}
                 >
-                  {pill.name}
-                </div>
+                  {pill.title}
+                </button>
               );
             })}
           </div>
@@ -550,37 +516,29 @@ const CaseStudy = () => {
             </div>
 
             <div style={styles.cardLogoWrapper}>
-              <h3 style={styles.cardLogoText}>{activeData.client}</h3>
+              <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '10px' }}>
+                <h3 style={styles.cardLogoText}>{activeData.client}</h3>
+                <Link
+                  href={`/works/${activeData.slug}`}
+                  style={{
+                    fontFamily: "'Inter Tight', sans-serif",
+                    fontSize: '14px',
+                    fontWeight: 600,
+                    color: '#024F47',
+                    padding: '6px 14px',
+                    borderRadius: '999px',
+                    backgroundColor: '#FBFBDC',
+                    textDecoration: 'none',
+                    border: '1px solid rgba(2,79,71,0.18)',
+                  }}
+                >
+                  View Case Study →
+                </Link>
+              </div>
             </div>
 
             <div style={styles.cardTextGroup}>
-              <motion.div 
-                key={`desc-desktop-${activeStudyIndex}`}
-                style={styles.cardDescription}
-                initial="hidden"
-                whileInView="visible"
-                viewport={{ once: false }}
-                variants={{
-                  visible: { transition: { staggerChildren: 0.02 } },
-                  hidden: {}
-                }}
-              >
-                {activeData.summary.split(" ").map((word, i, arr) => (
-                  <React.Fragment key={i}>
-                    <span style={{ overflow: 'hidden', display: 'inline-flex', verticalAlign: 'bottom' }}>
-                      <motion.span
-                        variants={{
-                          hidden: { y: '100%', opacity: 0 },
-                          visible: { y: 0, opacity: 1, transition: { duration: 0.4, ease: [0.22, 1, 0.36, 1] } }
-                        }}
-                      >
-                        {word}
-                      </motion.span>
-                    </span>
-                    {i < arr.length - 1 && ' '}
-                  </React.Fragment>
-                ))}
-              </motion.div>
+              <p style={styles.cardDescription}>{activeData.shortDescription}</p>
 
               <motion.div 
                 key={`metrics-desktop-${activeStudyIndex}`}
@@ -590,7 +548,7 @@ const CaseStudy = () => {
                 viewport={{ once: false }}
                 transition={{ duration: 0.4, delay: 0.1 }}
               >
-                {activeData.tags.map((tag, idx) => (
+                {activeTags.map((tag, idx) => (
                   <div key={idx} style={styles.metricPill}>
                     <span>{tag}</span>
                   </div>
@@ -624,7 +582,7 @@ const CaseStudy = () => {
         </div>
 
       </div>
-    </div>
+    </section>
   );
 };
 
@@ -772,7 +730,7 @@ const styles: Record<string, React.CSSProperties> = {
   cardLogoWrapper: {
     position: 'absolute',
     width: '210px',
-    height: '62px',
+    minHeight: '62px',
     left: '705px',
     top: '30px',
     display: 'flex',

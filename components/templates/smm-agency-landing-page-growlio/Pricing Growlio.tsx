@@ -2,15 +2,16 @@
 
 import React from 'react';
 import { motion } from 'framer-motion';
+import { ecosystemBrands } from '@/data/site';
 
 const Pricing = () => {
   const scrollToContact = () => {
-    const el = document.querySelector('#contact');
+    const el = document.querySelector('#hire');
     if (el) el.scrollIntoView({ behavior: 'smooth' });
   };
 
   return (
-    <section className="pricing-section">
+    <section id="ecosystem" className="pricing-section">
       <style>{`
         .pricing-section {
           width: 100%;
@@ -203,11 +204,12 @@ const Pricing = () => {
           align-items: center;
           padding: 4px;
           gap: 2px;
-          border: 1px solid #FBFBDC;
+          border: 1px solid #024F47;
           border-radius: 999px;
           width: max-content;
           cursor: pointer;
-          margin-top: 50px;
+          margin-top: 32px;
+          transition: border-color 0.3s ease;
         }
 
         .btn-text-container {
@@ -215,8 +217,9 @@ const Pricing = () => {
           flex-direction: row;
           align-items: center;
           padding: 6px 16px;
-          background: #FBFBDC;
+          background: #024F47;
           border-radius: 999px;
+          transition: background-color 0.3s ease;
         }
 
         .btn-text {
@@ -224,18 +227,47 @@ const Pricing = () => {
           font-weight: 700;
           font-size: 16px;
           line-height: 26px;
-          color: #024F47;
+          color: #FFFFFF;
           margin: 0;
+          transition: color 0.3s ease;
         }
 
         .btn-arrow-container {
           width: 38px;
           height: 38px;
-          background: #FBFBDC;
+          background: #024F47;
           border-radius: 999px;
           display: flex;
           justify-content: center;
           align-items: center;
+          transition: background-color 0.3s ease;
+        }
+
+        .btn-arrow-path {
+          stroke: #FFFFFF;
+          transition: stroke 0.3s ease;
+        }
+
+        .pricing-card.enterprise .get-started-btn,
+        .pricing-card:hover .get-started-btn {
+          border-color: #FBFBDC;
+        }
+
+        .pricing-card.enterprise .btn-text-container,
+        .pricing-card:hover .btn-text-container,
+        .pricing-card.enterprise .btn-arrow-container,
+        .pricing-card:hover .btn-arrow-container {
+          background: #FBFBDC;
+        }
+
+        .pricing-card.enterprise .btn-text,
+        .pricing-card:hover .btn-text {
+          color: #024F47;
+        }
+
+        .pricing-card.enterprise .btn-arrow-path,
+        .pricing-card:hover .btn-arrow-path {
+          stroke: #024F47;
         }
 
         .card-right {
@@ -368,130 +400,56 @@ const Pricing = () => {
         whileInView="visible"
         viewport={{ once: false, amount: 0.1 }}
         variants={{
-          visible: { transition: { staggerChildren: 0.2 } },
+          visible: { transition: { staggerChildren: 0.15 } },
           hidden: {}
         }}
       >
-        {/* Nexov Labs */}
-        <motion.div 
-          className="pricing-card"
-          variants={{
-            hidden: { opacity: 0, y: 50 },
-            visible: { opacity: 1, y: 0, transition: { duration: 0.5 } }
-          }}
-        >
-          <div className="card-left">
-            <h3 className="plan-name">01 · Engineering</h3>
-            <div className="plan-price-container">
-              <div className="price-row">
-                <p className="price-amount">Nexov Labs</p>
-              </div>
-              <p className="plan-description">Digital Product Development.</p>
-            </div>
-            <div className="get-started-btn animated-btn" onClick={scrollToContact}>
-              <div className="btn-text-container">
-                <p className="btn-text">Start a Project</p>
-              </div>
-              <div className="btn-arrow-container">
-                <svg width="9" height="12" viewBox="0 0 9 12" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <path d="M1 1L7.5 6L1 11" stroke="#024F47" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" strokeDasharray="2 2"/>
-                </svg>
-              </div>
-            </div>
-          </div>
-          <div className="card-right">
-            <h4 className="included-title">Capabilities</h4>
-            <div className="features-list">
-              {['Web Application Development', 'Mobile App Development', 'Custom Software Development', 'Full Stack & REST APIs', 'Database Integration'].map((item) => (
-                <div key={item} className="feature-item">
-                  <div className="feature-dot"></div>
-                  <p className="feature-text">{item}</p>
+        {ecosystemBrands.map((brand) => (
+          <motion.div
+            key={brand.id}
+            className={`pricing-card${brand.featured ? ' enterprise' : ''}`}
+            variants={{
+              hidden: { opacity: 0, y: 50 },
+              visible: { opacity: 1, y: 0, transition: { duration: 0.5 } }
+            }}
+          >
+            <div className="card-left">
+              <h3 className="plan-name">{brand.step}</h3>
+              <div className="plan-price-container">
+                <div className="price-row">
+                  <p className="price-amount">{brand.name}</p>
                 </div>
-              ))}
-            </div>
-          </div>
-        </motion.div>
-
-        {/* Nexov Studio */}
-        <motion.div 
-          className="pricing-card"
-          variants={{
-            hidden: { opacity: 0, y: 50 },
-            visible: { opacity: 1, y: 0, transition: { duration: 0.5 } }
-          }}
-        >
-          <div className="card-left">
-            <h3 className="plan-name">02 · Design</h3>
-            <div className="plan-price-container">
-              <div className="price-row">
-                <p className="price-amount">Nexov Studio</p>
+                <p className="plan-description">{brand.role}</p>
               </div>
-              <p className="plan-description">UI/UX Design & Brand Identity.</p>
-            </div>
-            <div className="get-started-btn animated-btn" onClick={scrollToContact}>
-              <div className="btn-text-container">
-                <p className="btn-text">Start a Project</p>
-              </div>
-              <div className="btn-arrow-container">
-                <svg width="9" height="12" viewBox="0 0 9 12" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <path d="M1 1L7.5 6L1 11" stroke="#024F47" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" strokeDasharray="2 2"/>
-                </svg>
-              </div>
-            </div>
-          </div>
-          <div className="card-right">
-            <h4 className="included-title">Capabilities</h4>
-            <div className="features-list">
-              {['UI/UX Design', 'Web Design', 'Brand Identity', 'Graphic Design', 'Wireframes & Prototyping'].map((item) => (
-                <div key={item} className="feature-item">
-                  <div className="feature-dot"></div>
-                  <p className="feature-text">{item}</p>
+              <button
+                type="button"
+                className="get-started-btn animated-btn"
+                onClick={scrollToContact}
+                style={{ background: 'transparent' }}
+              >
+                <div className="btn-text-container">
+                  <p className="btn-text">Start a Project</p>
                 </div>
-              ))}
-            </div>
-          </div>
-        </motion.div>
-
-        {/* Nexov Digital */}
-        <motion.div 
-          className="pricing-card enterprise"
-          variants={{
-            hidden: { opacity: 0, y: 50 },
-            visible: { opacity: 1, y: 0, transition: { duration: 0.5 } }
-          }}
-        >
-          <div className="card-left">
-            <h3 className="plan-name">03 · Growth</h3>
-            <div className="plan-price-container">
-              <div className="price-row">
-                <p className="price-amount">Nexov Digital</p>
-              </div>
-              <p className="plan-description">Digital Marketing & Business Growth.</p>
-            </div>
-            <div className="get-started-btn animated-btn" onClick={scrollToContact}>
-              <div className="btn-text-container">
-                <p className="btn-text">Start a Project</p>
-              </div>
-              <div className="btn-arrow-container">
-                <svg width="9" height="12" viewBox="0 0 9 12" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <path d="M1 1L7.5 6L1 11" stroke="#024F47" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" strokeDasharray="2 2"/>
-                </svg>
-              </div>
-            </div>
-          </div>
-          <div className="card-right">
-            <h4 className="included-title">Capabilities</h4>
-            <div className="features-list">
-              {['SEO Services', 'Digital Marketing', 'Website Rebuilds', 'Domain & Hosting', 'Maintenance & Support'].map((item) => (
-                <div key={item} className="feature-item">
-                  <div className="feature-dot"></div>
-                  <p className="feature-text">{item}</p>
+                <div className="btn-arrow-container" aria-hidden="true">
+                  <svg width="9" height="12" viewBox="0 0 9 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path className="btn-arrow-path" d="M1 1L7.5 6L1 11" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" strokeDasharray="2 2"/>
+                  </svg>
                 </div>
-              ))}
+              </button>
             </div>
-          </div>
-        </motion.div>
-
+            <div className="card-right">
+              <h4 className="included-title">Capabilities</h4>
+              <div className="features-list">
+                {brand.capabilities.map((item) => (
+                  <div key={item} className="feature-item">
+                    <div className="feature-dot"></div>
+                    <p className="feature-text">{item}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </motion.div>
+        ))}
       </motion.div>
     </section>
   );

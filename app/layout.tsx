@@ -1,18 +1,30 @@
 import type { Metadata } from 'next';
 import './globals.css';
+import { siteConfig } from '@/data/site';
 
 export const metadata: Metadata = {
-  title: 'NEXOV — Digital Product Development & Technology Solutions',
-  description:
-    'Building Digital Experiences That Move Businesses Forward. NEXOV combines thoughtful design, modern technology, and purposeful development to turn ideas into meaningful digital products.',
-  metadataBase: new URL('https://nexov.in'),
+  title: {
+    default: siteConfig.seo.homeTitle,
+    template: '%s | NEXOV',
+  },
+  description: siteConfig.seo.homeDescription,
+  keywords: siteConfig.seo.keywords,
+  metadataBase: new URL(siteConfig.baseUrl),
+  alternates: {
+    canonical: '/',
+  },
   openGraph: {
-    title: 'NEXOV — Building Digital Experiences That Move Businesses Forward',
-    description:
-      'From intuitive interfaces to powerful digital products, NEXOV transforms ideas into modern, scalable, and meaningful experiences.',
-    url: 'https://nexov.in',
-    siteName: 'NEXOV',
+    title: siteConfig.seo.homeTitle,
+    description: siteConfig.seo.homeDescription,
+    url: siteConfig.baseUrl,
+    siteName: siteConfig.logoText,
     type: 'website',
+    locale: 'en_IN',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: siteConfig.seo.homeTitle,
+    description: siteConfig.seo.homeDescription,
   },
 };
 

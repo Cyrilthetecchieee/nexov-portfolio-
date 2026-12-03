@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect, useRef } from 'react';
 import { motion, useScroll, useMotionValueEvent } from 'framer-motion';
+import { processSteps, siteConfig } from '@/data/site';
 
 const ProcessDiscoverDesign = () => (
   <div style={{ width: '100%', height: '100%', padding: '20px', display: 'flex', flexDirection: 'column', gap: '16px', boxSizing: 'border-box' }}>
@@ -256,7 +257,7 @@ const Process = () => {
         const clientW = document.documentElement.clientWidth;
         setViewportWidth(clientW);
         let scaleX = screenWidth / 1600;
-        let scaleY = screenHeight / 906;
+        let scaleY = screenHeight / 1077;
         let newScale = Math.min(scaleX, scaleY);
         if (newScale > 1.2) newScale = 1.2;
         setScale(newScale);
@@ -268,40 +269,24 @@ const Process = () => {
     return () => window.removeEventListener('resize', handleResize);
   }, []);
 
-  const steps = [
-    { 
-      name: 'Discover', 
-      title: '01. Discover', 
-      desc: 'We understand your goals, audience, requirements, and challenges before defining the right solution.',
-      design: <ProcessDiscoverDesign />
-    },
-    { 
-      name: 'Plan & Design', 
-      title: '02. Plan & Design', 
-      desc: 'We structure the experience, create user flows, and develop thoughtful interfaces and product concepts.',
-      design: <ProcessStrategizeDesign />
-    },
-    { 
-      name: 'Build', 
-      title: '03. Build', 
-      desc: 'We transform approved designs into functional digital products using modern development technologies.',
-      design: <ProcessCreateLaunchDesign />
-    },
-    { 
-      name: 'Launch & Support', 
-      title: '04. Launch & Support', 
-      desc: 'We deploy the finished product and provide the necessary handover and ongoing support.',
-      design: <ProcessAnalyzeGrowDesign />
-    }
+  const stepDesigns = [
+    <ProcessDiscoverDesign key="01" />,
+    <ProcessStrategizeDesign key="02" />,
+    <ProcessCreateLaunchDesign key="03" />,
+    <ProcessAnalyzeGrowDesign key="04" />,
   ];
 
+  const steps = processSteps.map((step, idx) => ({
+    name: step.shortName,
+    title: step.title,
+    desc: step.description,
+    design: stepDesigns[idx],
+  }));
+
   const metrics = [
-    { value: '01', label: 'Discover' },
-    { value: '02', label: 'Plan & Design' },
-    { value: '03', label: 'Build' },
-    { value: '04', label: 'Launch & Support' },
-    { value: '2023', label: 'Est. Coimbatore, India' },
-    { value: 'NEXOV', label: 'Digital Product Studio' }
+    ...processSteps.map((s) => ({ value: s.number, label: s.shortName })),
+    { value: siteConfig.founded, label: `Est. ${siteConfig.location}` },
+    { value: siteConfig.logoText, label: siteConfig.descriptor },
   ];
 
   const renderMetrics = () => (
@@ -378,7 +363,7 @@ const Process = () => {
               style={{ display: 'flex', flexDirection: 'column', gap: '24px' }}
             >
               <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
-                <span style={{ color: '#80DEBB', fontFamily: 'Inter Tight', fontWeight: 600, fontSize: '18px' }}>0{idx + 1}. {step.name}</span>
+                <span style={{ color: '#80DEBB', fontFamily: 'Inter Tight', fontWeight: 600, fontSize: '18px' }}>Phase 0{idx + 1}</span>
                 
                 <motion.h3 
                   style={{ ...styles.rightTitle, fontSize: '28px', lineHeight: '36px' }}
@@ -538,18 +523,23 @@ const Process = () => {
             {steps.map((step, index) => {
               const isActive = index === activeStepIndex;
               return (
-                <div 
+                <button
+                  type="button"
                   key={index}
                   onClick={() => setActiveStepIndex(index)}
                   style={{
                     ...styles.navItem,
                     color: isActive ? '#FEFFFF' : '#018E7D',
                     cursor: 'pointer',
-                    transition: 'color 0.3s ease'
+                    transition: 'color 0.3s ease',
+                    background: 'transparent',
+                    border: 'none',
+                    padding: 0,
+                    textAlign: 'left',
                   }}
                 >
                   {step.name}
-                </div>
+                </button>
               );
             })}
           </div>
@@ -652,7 +642,8 @@ const styles: Record<string, React.CSSProperties> = {
     display: 'flex',
     justifyContent: 'center',
     alignItems: 'flex-start',
-    backgroundColor: '#1B1A1A'
+    backgroundColor: '#1B1A1A',
+    overflow: 'hidden',
   },
   container: {
     width: '1600px',
@@ -739,7 +730,7 @@ const styles: Record<string, React.CSSProperties> = {
     alignItems: 'center',
     gap: '22px',
     position: 'absolute',
-    width: '210px',
+    width: '260px',
     height: '183px',
     left: '140px',
     top: '322px',
@@ -766,7 +757,7 @@ const styles: Record<string, React.CSSProperties> = {
     flexDirection: 'column',
     alignItems: 'flex-start',
     gap: '29px',
-    width: '176px',
+    width: '226px',
   },
   navItem: {
     fontFamily: "'Inter Tight', sans-serif",
@@ -789,12 +780,11 @@ const styles: Record<string, React.CSSProperties> = {
     display: 'flex',
     flexDirection: 'column',
     alignItems: 'flex-start',
-    gap: '8px',
+    gap: '10px',
     position: 'absolute',
     width: '429px',
-    height: '140px',
     left: '1091px',
-    top: '680px',
+    top: '620px',
   },
   rightTitle: {
     fontFamily: "'Goudy Old Style', 'Goudy Bookletter 1911', serif",

@@ -10,15 +10,15 @@ const FAQ = () => {
   const faqs = [
     {
       question: 'What services does NEXOV provide?',
-      answer: 'We deliver UI/UX and digital design, modern web development, mobile and custom applications, backend and API engineering, and digital growth and support.'
+      answer: 'We deliver UI/UX design, web design and full-stack development, mobile apps, custom software, branding, digital marketing, and ongoing support.'
     },
     {
       question: 'Which technologies do you build with?',
-      answer: 'We build with Next.js, React, TypeScript, JavaScript, HTML & CSS, Tailwind CSS, Node.js, PostgreSQL, Prisma, React Native, Flutter, Swift, Figma, and Vercel.'
+      answer: 'We build with Next.js 15, React, TypeScript, JavaScript, HTML & CSS, Tailwind CSS, Node.js, PostgreSQL + Prisma, React Native, Flutter, Swift, Figma, and Vercel.'
     },
     {
       question: 'How does your process work?',
-      answer: 'Every project moves through four structured phases: Discover, Plan & Design, Build, and Launch & Support — taking your idea from concept to production.'
+      answer: 'Every project moves through four structured phases: Research & Discovery, Ideation & Planning, Design & Development, and Launch & Deliver — taking your idea from concept to production.'
     },
     {
       question: 'Do you handle both design and engineering?',
@@ -26,7 +26,7 @@ const FAQ = () => {
     },
     {
       question: 'How do we start a project enquiry?',
-      answer: 'Reach out at hello@nexov.in with your project description, required service, and estimated budget — whether under $500, $500–$2,000, $2,000–$5,000, or $5,000+.'
+      answer: 'Reach out via the Hire form or email hello@nexov.in with your project description, required service, and estimated budget — whether Under $500, $500 – $2k, $2k – $5k, or $5k+.'
     }
   ];
 
@@ -54,7 +54,7 @@ const FAQ = () => {
   }, []);
 
   const scrollToContact = () => {
-    const el = document.querySelector('#contact');
+    const el = document.querySelector('#hire');
     if (el) el.scrollIntoView({ behavior: 'smooth' });
   };
 
@@ -63,7 +63,6 @@ const FAQ = () => {
       <style>{`
         .faq-section-wrapper {
           width: 100%;
-          height: 100vh;
           background: #FBFBDC;
           display: flex;
           justify-content: center;
@@ -150,30 +149,29 @@ const FAQ = () => {
         .faq-content {
           display: flex;
           flex-direction: row;
-          align-items: center;
+          align-items: stretch;
           padding: 0px;
           gap: 20px;
           position: absolute;
           width: 1092px;
-          height: 364px;
+          min-height: 364px;
           left: 184px; 
           top: 322px;
         }
 
         .questions-card {
           width: 536px;
-          height: 364px;
+          min-height: 364px;
           background: #024F47;
           border-radius: 16px;
-          position: relative;
+          padding: 30px;
+          box-sizing: border-box;
+          display: flex;
+          flex-direction: column;
+          gap: 24px;
         }
 
         .questions-label {
-          position: absolute;
-          width: 81px;
-          height: 30px;
-          left: 30px;
-          top: 30px;
           font-family: 'Goudy Old Style', serif;
           font-weight: 400;
           font-size: 20px;
@@ -187,28 +185,28 @@ const FAQ = () => {
           flex-direction: column;
           align-items: flex-start;
           padding: 0px;
-          gap: 11px;
-          position: absolute;
-          width: 486px;
-          height: 244px;
-          left: 26px;
-          top: 90px;
+          gap: 12px;
+          width: 100%;
         }
 
         .question-item {
           font-family: 'Goudy Old Style', serif;
           font-weight: 400;
-          font-size: 25px;
-          line-height: 36px;
+          font-size: 22px;
+          line-height: 30px;
           color: #FBFBDC;
           margin: 0;
+          padding: 0;
+          background: transparent;
+          border: none;
+          text-align: left;
           cursor: pointer;
-          opacity: 0.5;
+          opacity: 0.55;
           transition: opacity 0.2s;
         }
         
         .question-item:hover {
-          opacity: 0.8;
+          opacity: 0.85;
         }
 
         .question-item.active {
@@ -217,23 +215,24 @@ const FAQ = () => {
 
         .answer-card {
           width: 536px;
-          height: 364px;
+          min-height: 364px;
           background: #FFFFFF;
           border-radius: 16px;
-          position: relative;
+          padding: 30px;
+          box-sizing: border-box;
+          display: flex;
+          flex-direction: column;
+          justify-content: space-between;
+          gap: 24px;
         }
 
         .answer-label {
-          position: absolute;
-          height: 30px;
-          left: 30px;
-          top: 30px;
           font-family: 'Goudy Old Style', serif;
           font-weight: 400;
           font-size: 20px;
           line-height: 30px;
           color: #024F47;
-          margin: 0;
+          margin: 0 0 18px 0;
         }
 
         .answer-content {
@@ -242,10 +241,7 @@ const FAQ = () => {
           align-items: flex-start;
           padding: 0px;
           gap: 11px;
-          position: absolute;
-          width: 468px;
-          left: 30px;
-          top: 90px;
+          width: 100%;
         }
 
         .answer-title {
@@ -266,22 +262,19 @@ const FAQ = () => {
         }
 
         .contact-cta {
-          position: absolute;
-          left: 0;
-          top: 288px;
           width: 100%;
-          padding: 0 24px 0 30px;
           box-sizing: border-box;
           display: flex;
           flex-direction: row;
           align-items: center;
           justify-content: space-between;
+          gap: 12px;
         }
 
         .contact-text {
           font-weight: 400;
           font-size: 16px;
-          line-height: 26px;
+          line-height: 24px;
           color: #024F47;
           margin: 0;
         }
@@ -292,8 +285,9 @@ const FAQ = () => {
           align-items: center;
           padding: 4px;
           gap: 2px;
-          border: 1px solid #FBFBDC;
+          border: 1px solid #024F47;
           border-radius: 999px;
+          background: transparent;
           cursor: pointer;
           transition: opacity 0.2s;
         }
@@ -383,14 +377,16 @@ const FAQ = () => {
               <p className="questions-label" style={{ position: 'relative', left: 0, top: 0, marginBottom: '20px' }}>Questions</p>
               <div className="questions-list" style={{ position: 'relative', left: 0, top: 0, width: '100%', height: 'auto' }}>
                 {faqs.map((faq, idx) => (
-                  <p 
+                  <button
+                    type="button"
                     key={idx}
+                    aria-pressed={activeQuestion === idx}
                     className={`question-item ${activeQuestion === idx ? 'active' : ''}`}
                     onClick={() => setActiveQuestion(idx)}
                     style={{ fontSize: '20px', lineHeight: '28px' }}
                   >
                     {faq.question}
-                  </p>
+                  </button>
                 ))}
               </div>
             </div>
@@ -459,22 +455,22 @@ const FAQ = () => {
               <div className="contact-cta" style={{ position: 'relative', left: 0, top: 0, padding: 0, marginTop: '40px', flexWrap: 'wrap', gap: '15px', justifyContent: 'flex-start' }}>
                 <p className="contact-text">Ready to build something meaningful?</p>
                 
-                <div className="contact-btn animated-btn" onClick={scrollToContact}>
+                <button type="button" className="contact-btn animated-btn" onClick={scrollToContact}>
                   <div className="btn-text-container">
                     <p className="btn-text">Start a Project</p>
                   </div>
-                  <div className="btn-arrow-container">
+                  <div className="btn-arrow-container" aria-hidden="true">
                     <svg width="9" height="12" viewBox="0 0 9 12" fill="none" xmlns="http://www.w3.org/2000/svg">
                       <path d="M1 1L7.5 6L1 11" stroke="#024F47" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" strokeDasharray="2 2"/>
                     </svg>
                   </div>
-                </div>
+                </button>
               </div>
             </div>
           </div>
         </div>
       ) : (
-        <div className="faq-section-wrapper">
+        <div className="faq-section-wrapper" style={{ height: `${766 * scale}px` }}>
           <div className="faq-container" style={{ transform: `scale(${scale})` }}>
             <div className="faq-header">
               <div className="faq-tag">
@@ -524,88 +520,92 @@ const FAQ = () => {
                 <p className="questions-label">Questions</p>
                 <div className="questions-list">
                   {faqs.map((faq, idx) => (
-                    <p 
+                    <button
+                      type="button"
                       key={idx}
+                      aria-pressed={activeQuestion === idx}
                       className={`question-item ${activeQuestion === idx ? 'active' : ''}`}
                       onClick={() => setActiveQuestion(idx)}
                     >
                       {faq.question}
-                    </p>
+                    </button>
                   ))}
                 </div>
               </div>
 
               <div className="answer-card">
-                <p className="answer-label">Answer</p>
-                <div className="answer-content">
-                  <motion.h3 
-                    className="answer-title"
-                    key={`title-${activeQuestion}`}
-                    initial="hidden"
-                    animate="visible"
-                    variants={{
-                      visible: { transition: { staggerChildren: 0.02 } },
-                      hidden: {}
-                    }}
-                  >
-                    {faqs[activeQuestion].question.split(" ").map((word, i, arr) => (
-                      <React.Fragment key={i}>
-                        <span style={{ overflow: 'hidden', display: 'inline-flex', verticalAlign: 'bottom' }}>
-                          <motion.span
-                            variants={{
-                              hidden: { y: '100%', opacity: 0 },
-                              visible: { y: 0, opacity: 1, transition: { duration: 0.4, ease: [0.22, 1, 0.36, 1] } }
-                            }}
-                          >
-                            {word}
-                          </motion.span>
-                        </span>
-                        {i < arr.length - 1 && ' '}
-                      </React.Fragment>
-                    ))}
-                  </motion.h3>
-                  
-                  <motion.p 
-                    className="answer-text"
-                    key={`text-${activeQuestion}`}
-                    initial="hidden"
-                    animate="visible"
-                    variants={{
-                      visible: { transition: { staggerChildren: 0.01, delayChildren: 0.2 } },
-                      hidden: {}
-                    }}
-                  >
-                    {faqs[activeQuestion].answer.split(" ").map((word, i, arr) => (
-                      <React.Fragment key={i}>
-                        <span style={{ overflow: 'hidden', display: 'inline-flex', verticalAlign: 'bottom' }}>
-                          <motion.span
-                            variants={{
-                              hidden: { y: '100%', opacity: 0 },
-                              visible: { y: 0, opacity: 1, transition: { duration: 0.4, ease: [0.22, 1, 0.36, 1] } }
-                            }}
-                          >
-                            {word}
-                          </motion.span>
-                        </span>
-                        {i < arr.length - 1 && ' '}
-                      </React.Fragment>
-                    ))}
-                  </motion.p>
+                <div>
+                  <p className="answer-label">Answer</p>
+                  <div className="answer-content">
+                    <motion.h3 
+                      className="answer-title"
+                      key={`title-${activeQuestion}`}
+                      initial="hidden"
+                      animate="visible"
+                      variants={{
+                        visible: { transition: { staggerChildren: 0.02 } },
+                        hidden: {}
+                      }}
+                    >
+                      {faqs[activeQuestion].question.split(" ").map((word, i, arr) => (
+                        <React.Fragment key={i}>
+                          <span style={{ overflow: 'hidden', display: 'inline-flex', verticalAlign: 'bottom' }}>
+                            <motion.span
+                              variants={{
+                                hidden: { y: '100%', opacity: 0 },
+                                visible: { y: 0, opacity: 1, transition: { duration: 0.4, ease: [0.22, 1, 0.36, 1] } }
+                              }}
+                            >
+                              {word}
+                            </motion.span>
+                          </span>
+                          {i < arr.length - 1 && ' '}
+                        </React.Fragment>
+                      ))}
+                    </motion.h3>
+                    
+                    <motion.p 
+                      className="answer-text"
+                      key={`text-${activeQuestion}`}
+                      initial="hidden"
+                      animate="visible"
+                      variants={{
+                        visible: { transition: { staggerChildren: 0.01, delayChildren: 0.2 } },
+                        hidden: {}
+                      }}
+                    >
+                      {faqs[activeQuestion].answer.split(" ").map((word, i, arr) => (
+                        <React.Fragment key={i}>
+                          <span style={{ overflow: 'hidden', display: 'inline-flex', verticalAlign: 'bottom' }}>
+                            <motion.span
+                              variants={{
+                                hidden: { y: '100%', opacity: 0 },
+                                visible: { y: 0, opacity: 1, transition: { duration: 0.4, ease: [0.22, 1, 0.36, 1] } }
+                              }}
+                            >
+                              {word}
+                            </motion.span>
+                          </span>
+                          {i < arr.length - 1 && ' '}
+                        </React.Fragment>
+                      ))}
+                    </motion.p>
+                  </div>
                 </div>
                 
                 <div className="contact-cta">
                   <p className="contact-text">Ready to build something meaningful?</p>
                   
-                  <div className="contact-btn animated-btn" onClick={scrollToContact}>
+                  <button type="button" className="contact-btn animated-btn" onClick={scrollToContact}>
                     <div className="btn-text-container">
                       <p className="btn-text">Start a Project</p>
                     </div>
-                    <div className="btn-arrow-container">
+                    <div className="btn-arrow-container" aria-hidden="true">
                       <svg width="9" height="12" viewBox="0 0 9 12" fill="none" xmlns="http://www.w3.org/2000/svg">
                         <path d="M1 1L7.5 6L1 11" stroke="#024F47" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" strokeDasharray="2 2"/>
                       </svg>
                     </div>
-                  </div>
+                  </button>
                 </div>
               </div>
             </div>
