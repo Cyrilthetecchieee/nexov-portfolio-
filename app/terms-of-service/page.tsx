@@ -20,65 +20,51 @@ export const metadata: Metadata = {
 
 export default function TermsOfServicePage() {
   return (
-    <div style={{ minHeight: '100vh', backgroundColor: '#FBFBDC', color: '#024F47' }}>
+    <div style={{ minHeight: '100vh', backgroundColor: 'var(--emerald-void)', color: 'var(--cream)' }}>
       <InnerHeader />
 
-      <main style={{ maxWidth: '860px', margin: '0 auto', padding: '64px 20px 96px', boxSizing: 'border-box' }}>
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '16px', marginBottom: '32px' }}>
-          <div style={{ display: 'inline-flex', alignItems: 'center', gap: '8px' }}>
-            <span
-              style={{
-                width: '8px',
-                height: '8px',
-                backgroundColor: '#024F47',
-                borderRadius: '2px',
-                display: 'inline-block',
-              }}
-              aria-hidden="true"
-            />
-            <span style={{ fontFamily: "'Inter Tight', sans-serif", fontSize: '17px', color: '#010101' }}>
-              Legal
-            </span>
+      <main className="mx-auto max-w-[860px] px-5 py-16 md:py-24">
+        <div className="flex flex-col gap-4 mb-8">
+          <div className="section-eyebrow" style={{ color: 'var(--gold-bright)' }}>
+            <span className="h-2 w-2 rotate-45" style={{ backgroundColor: 'var(--gold)' }} aria-hidden="true" />
+            <span>Legal</span>
           </div>
 
           <h1
+            className="font-display m-0 font-semibold tracking-[-0.02em]"
             style={{
-              margin: 0,
-              fontFamily: "'Goudy Old Style', 'Goudy Bookletter 1911', serif",
-              fontWeight: 700,
               fontSize: 'clamp(40px, 6vw, 68px)',
               lineHeight: 1.05,
-              letterSpacing: '-0.02em',
-              color: '#024F47',
+              color: 'var(--cream)',
             }}
           >
             Terms of Service
           </h1>
-          <p style={{ margin: 0, fontFamily: "'Inter Tight', sans-serif", fontSize: '15px', color: '#688783' }}>
-            {siteConfig.brand} · {siteConfig.location} · Est. {siteConfig.founded}
+          <p className="m-0 text-[15px]" style={{ color: 'var(--cream-soft)' }}>
+            {siteConfig.brand} · {siteConfig.location}
           </p>
         </div>
 
         <article
+          className="rounded-[24px] p-6 md:p-10 flex flex-col gap-5"
           style={{
-            backgroundColor: '#FFFFFF',
-            borderRadius: '24px',
-            padding: 'clamp(24px, 4vw, 40px)',
-            border: '1px solid rgba(2, 79, 71, 0.12)',
-            display: 'flex',
-            flexDirection: 'column',
-            gap: '20px',
+            backgroundColor: 'var(--emerald-deep)',
+            border: '1px solid var(--gold-border)',
           }}
         >
-          <p style={{ margin: 0, fontFamily: "'Inter Tight', sans-serif", fontSize: '16px', lineHeight: '26px', color: '#024F47' }}>
-            [CONFIRM: legal text]
+          <p className="m-0 text-[16px] leading-[1.7]" style={{ color: 'var(--cream)' }}>
+            All project deliverables, timelines, intellectual property transfers, and payment milestones are governed by individual written Statements of Work agreed between {siteConfig.brand} and each client partner prior to kickoff.
           </p>
-          <p style={{ margin: 0, fontFamily: "'Inter Tight', sans-serif", fontSize: '15px', lineHeight: '24px', color: '#688783' }}>
+          <p className="m-0 text-[15px] leading-[1.65]" style={{ color: 'var(--cream-soft)' }}>
             For questions regarding these terms, contact{' '}
-            <a href={`mailto:${siteConfig.email}`} style={{ color: '#024F47', fontWeight: 600 }}>
+            <a href={`mailto:${siteConfig.email}`} className="font-semibold underline" style={{ color: 'var(--gold-bright)' }}>
               {siteConfig.email}
             </a>{' '}
-            or return to <Link href="/" style={{ color: '#024F47', fontWeight: 600 }}>Home</Link>.
+            or return to{' '}
+            <Link href="/" className="font-semibold underline" style={{ color: 'var(--gold-bright)' }}>
+              Home
+            </Link>
+            .
           </p>
         </article>
       </main>

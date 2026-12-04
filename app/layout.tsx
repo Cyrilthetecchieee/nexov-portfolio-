@@ -1,6 +1,42 @@
 import type { Metadata } from 'next';
+import { Cinzel, Cormorant_Garamond, Manrope, JetBrains_Mono } from 'next/font/google';
 import './globals.css';
 import { siteConfig } from '@/data/site';
+import MotionEngine from '@/components/layout/MotionEngine';
+import NexovPreloader from '@/components/layout/NexovPreloader';
+
+const cinzel = Cinzel({
+  subsets: ['latin'],
+  weight: ['600'],
+  variable: '--font-cinzel',
+  display: 'swap',
+  adjustFontFallback: true,
+});
+
+const cormorant = Cormorant_Garamond({
+  subsets: ['latin'],
+  weight: ['500', '600', '700'],
+  style: ['normal', 'italic'],
+  variable: '--font-cormorant',
+  display: 'swap',
+  adjustFontFallback: true,
+});
+
+const manrope = Manrope({
+  subsets: ['latin'],
+  weight: ['400', '500', '600', '700'],
+  variable: '--font-manrope',
+  display: 'swap',
+  adjustFontFallback: true,
+});
+
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ['latin'],
+  weight: ['400', '500', '600'],
+  variable: '--font-jetbrains',
+  display: 'swap',
+  adjustFontFallback: true,
+});
 
 export const metadata: Metadata = {
   title: {
@@ -34,16 +70,19 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en">
+    <html
+      lang="en"
+      className={`is-loading ${cinzel.variable} ${cormorant.variable} ${manrope.variable} ${jetbrainsMono.variable}`}
+      suppressHydrationWarning
+    >
       <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Goudy+Bookletter+1911&family=Inter+Tight:wght@300;400;500;600;700&family=Inter:wght@400;500;600;700&display=swap"
-          rel="stylesheet"
-        />
+        <meta name="theme-color" content="#134F42" />
       </head>
-      <body>{children}</body>
+      <body suppressHydrationWarning>
+        <NexovPreloader />
+        <MotionEngine />
+        <div id="site">{children}</div>
+      </body>
     </html>
   );
 }

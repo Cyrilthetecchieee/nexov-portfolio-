@@ -1,126 +1,105 @@
-export interface ServiceCategory {
-  id: string;
-  name: string;
-  subBrand: string;
-  count: number;
-  serviceListPlaceholder?: string;
-}
-
-export interface DevelopmentService {
+export interface CapabilityItem {
   number: string;
+  id: string;
   title: string;
   description: string;
+  chips: [string, string, string];
+  featured?: boolean;
+  icon:
+    | 'design'
+    | 'web'
+    | 'webapp'
+    | 'mobile'
+    | 'fullstack'
+    | 'software'
+    | 'branding'
+    | 'seo'
+    | 'marketing';
 }
 
-export const serviceCategories: ServiceCategory[] = [
-  {
-    id: 'development',
-    name: 'Development',
-    subBrand: 'Nexov',
-    count: 11,
-  },
-  {
-    id: 'graphic-design',
-    name: 'Graphic Design',
-    subBrand: 'Nexov Labs',
-    count: 5,
-    serviceListPlaceholder: '[CONFIRM: service list]',
-  },
-  {
-    id: 'rebuild-support',
-    name: 'Rebuild & Support',
-    subBrand: 'Nexov Studio',
-    count: 3,
-    serviceListPlaceholder: '[CONFIRM: service list]',
-  },
-  {
-    id: 'business-websites',
-    name: 'Business Websites',
-    subBrand: 'Nexov',
-    count: 4,
-    serviceListPlaceholder: '[CONFIRM: service list]',
-  },
-  {
-    id: 'digital-marketing',
-    name: 'Digital Marketing',
-    subBrand: 'Nexov Digital',
-    count: 6,
-    serviceListPlaceholder: '[CONFIRM: service list]',
-  },
-  {
-    id: 'free-consultation',
-    name: 'Free Consultation',
-    subBrand: 'Nexov',
-    count: 1,
-    serviceListPlaceholder: '[CONFIRM: service list]',
-  },
-];
-
-export const developmentServices: DevelopmentService[] = [
+export const capabilities: CapabilityItem[] = [
   {
     number: '01',
+    id: 'ui-ux-design',
     title: 'UI/UX Design',
     description:
-      'We transform your ideas into intuitive, user-friendly interfaces. From wireframes to final design in Figma — every screen crafted with your users in mind.',
+      'Intuitive interfaces shaped through user research, wireframes, and interactive Figma systems crafted around real human behaviour.',
+    chips: ['Figma Systems', 'Prototyping', 'User Flows'],
+    featured: true,
+    icon: 'design',
   },
   {
     number: '02',
-    title: 'Web Design & Dev',
+    id: 'web-design-dev',
+    title: 'Web Design & Development',
     description:
-      'We design and develop modern, fast, and visually stunning websites. From concept to launch — design, code, and deployment all handled by Nexov.',
+      'High-speed, editorial websites engineered from concept to deployment with sharp motion and responsive precision.',
+    chips: ['Next.js', 'GSAP Motion', 'Responsive'],
+    featured: true,
+    icon: 'web',
   },
   {
     number: '03',
-    title: 'Web App Dev',
+    id: 'web-apps',
+    title: 'Web Apps',
     description:
-      'We build powerful web applications with login systems, dashboards, and data management tailored to your business needs.',
+      'Scalable dashboards, client portals, and SaaS platforms built with secure authentication and real-time workflows.',
+    chips: ['React & TS', 'Dashboards', 'Auth & RBAC'],
+    icon: 'webapp',
   },
   {
     number: '04',
-    title: 'Mobile App Dev',
+    id: 'mobile-apps',
+    title: 'Mobile Apps (iOS & Android)',
     description:
-      'We build high-performance iOS and Android apps using Flutter, React Native, and Swift. Cross-platform or native — we deliver both.',
+      'Fluid native and cross-platform mobile applications engineered for smooth 60fps gestures and offline reliability.',
+    chips: ['Flutter', 'React Native', 'Swift & Kotlin'],
+    icon: 'mobile',
   },
   {
     number: '05',
-    title: 'Full Stack Dev',
+    id: 'full-stack-backend',
+    title: 'Full-Stack & Backend/API',
     description:
-      'Frontend, backend, database, and deployment — we handle the complete tech stack so you get a fully functional product without managing multiple vendors.',
+      'End-to-end architecture pairing clean frontends with resilient REST APIs, database schemas, and cloud infrastructure.',
+    chips: ['Node.js', 'PostgreSQL', 'AWS & Docker'],
+    featured: true,
+    icon: 'fullstack',
   },
   {
     number: '06',
-    title: 'Backend & API',
+    id: 'custom-software',
+    title: 'Custom Software',
     description:
-      'We build secure, scalable REST APIs using Node.js and Express.js. Third-party integrations, authentication, and server logic — all covered.',
+      'Bespoke internal CRMs, booking engines, and operational tools tailored directly to how your business runs.',
+    chips: ['Custom CRM', 'Automation', 'Integrations'],
+    icon: 'software',
   },
   {
     number: '07',
-    title: 'Custom Software',
+    id: 'branding',
+    title: 'Branding',
     description:
-      'We build custom CRMs, booking systems, ERPs, and tools tailored specifically to how your business operates.',
+      'Distinctive visual identities, custom marks, colour systems, and typographic guidelines built to stay memorable.',
+    chips: ['Logo Marks', 'Visual Identity', 'Guidelines'],
+    icon: 'branding',
   },
   {
     number: '08',
-    title: 'Responsive Dev',
+    id: 'seo',
+    title: 'SEO',
     description:
-      'Your website looks and works perfectly on every device — mobile, tablet, and desktop. No compromises on any screen size.',
+      'Technical and on-page search engineering—semantic markup, Core Web Vitals, and structured metadata that rank.',
+    chips: ['Technical SEO', 'Core Web Vitals', 'Schema'],
+    icon: 'seo',
   },
   {
     number: '09',
-    title: 'SEO Services',
+    id: 'digital-marketing',
+    title: 'Digital Marketing',
     description:
-      'We optimize your website to rank higher on Google. On-page SEO, technical SEO, keyword research, and performance improvements — all included.',
-  },
-  {
-    number: '10',
-    title: 'Domain & Hosting',
-    description:
-      'We handle domain registration, hosting configuration, SSL certificates, and server setup so your website is live, secure, and fast.',
-  },
-  {
-    number: '11',
-    title: 'PWA Development',
-    description:
-      'We build Progressive Web Apps that work like native apps — installable, offline-ready, and lightning fast — without needing an app store.',
+      'Performance campaigns, landing funnels, and analytics instrumentation engineered to turn traffic into measurable pipeline.',
+    chips: ['Campaigns', 'Funnels', 'Analytics'],
+    icon: 'marketing',
   },
 ];

@@ -21,69 +21,46 @@ export const metadata: Metadata = {
 
 export default function ContactPage() {
   return (
-    <div style={{ minHeight: '100vh', backgroundColor: '#FBFBDC', color: '#024F47' }}>
+    <div style={{ minHeight: '100vh', backgroundColor: 'var(--emerald-void)', color: 'var(--cream)' }}>
       <InnerHeader />
 
-      <main style={{ maxWidth: '860px', margin: '0 auto', padding: '64px 20px 96px', boxSizing: 'border-box' }}>
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '16px', marginBottom: '36px' }}>
-          <div style={{ display: 'inline-flex', alignItems: 'center', gap: '8px' }}>
-            <span
-              style={{
-                width: '8px',
-                height: '8px',
-                backgroundColor: '#024F47',
-                borderRadius: '2px',
-                display: 'inline-block',
-              }}
-              aria-hidden="true"
-            />
-            <span style={{ fontFamily: "'Inter Tight', sans-serif", fontSize: '17px', color: '#010101' }}>
-              {contactPageContent.eyebrow}
-            </span>
+      <main className="mx-auto max-w-[860px] px-5 py-16 md:py-24">
+        <div className="flex flex-col gap-4 mb-10">
+          <div className="section-eyebrow" style={{ color: 'var(--gold-bright)' }}>
+            <span className="h-2 w-2 rotate-45" style={{ backgroundColor: 'var(--gold)' }} aria-hidden="true" />
+            <span>{contactPageContent.eyebrow}</span>
           </div>
 
           <h1
+            className="font-display m-0 font-semibold tracking-[-0.02em]"
             style={{
-              margin: 0,
-              fontFamily: "'Goudy Old Style', 'Goudy Bookletter 1911', serif",
-              fontWeight: 700,
               fontSize: 'clamp(44px, 6vw, 72px)',
               lineHeight: 1.04,
-              letterSpacing: '-0.02em',
-              color: '#024F47',
+              color: 'var(--cream)',
             }}
           >
             {contactPageContent.heading}
           </h1>
 
-          <p
-            style={{
-              margin: 0,
-              fontFamily: "'Inter Tight', sans-serif",
-              fontSize: '17px',
-              lineHeight: '26px',
-              color: '#024F47',
-            }}
-          >
+          <p className="m-0 text-[16px] md:text-[17px] leading-[1.65]" style={{ color: 'var(--cream-soft)' }}>
             Prefer email? Write to{' '}
-            <a href={`mailto:${siteConfig.email}`} style={{ color: '#024F47', fontWeight: 600 }}>
+            <a href={`mailto:${siteConfig.email}`} className="font-semibold underline" style={{ color: 'var(--gold-bright)' }}>
               {siteConfig.email}
             </a>
-            . Starting a project? Use the{' '}
-            <Link href="/#hire" style={{ color: '#024F47', fontWeight: 600 }}>
-              hire form
+            . Starting a project? Try the 3-step{' '}
+            <Link href="/#hire" className="font-semibold underline" style={{ color: 'var(--gold-bright)' }}>
+              Build Your Brief
             </Link>
             .
           </p>
         </div>
 
         <div
+          className="rounded-[28px] p-6 md:p-10"
           style={{
-            backgroundColor: '#FFFFFF',
-            borderRadius: '24px',
-            padding: 'clamp(24px, 4vw, 40px)',
-            border: '1px solid rgba(2, 79, 71, 0.12)',
-            boxShadow: '0 14px 36px rgba(2, 79, 71, 0.05)',
+            backgroundColor: 'var(--emerald-deep)',
+            border: '1px solid var(--gold-border)',
+            boxShadow: '0 24px 56px rgba(0, 0, 0, 0.35)',
           }}
         >
           <ContactFormClient />

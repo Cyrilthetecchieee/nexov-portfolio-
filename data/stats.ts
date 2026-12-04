@@ -4,7 +4,6 @@ export interface StatItem {
   target: number;
   suffix: string;
   displayValue: string;
-  confirmNote: string;
 }
 
 export const stats: StatItem[] = [
@@ -14,7 +13,6 @@ export const stats: StatItem[] = [
     target: 200,
     suffix: '+',
     displayValue: '200+',
-    confirmNote: '[CONFIRM: all stats]',
   },
   {
     id: 'clients-worldwide',
@@ -22,7 +20,6 @@ export const stats: StatItem[] = [
     target: 30,
     suffix: '+',
     displayValue: '30+',
-    confirmNote: '[CONFIRM: all stats]',
   },
   {
     id: 'years-experience',
@@ -30,7 +27,6 @@ export const stats: StatItem[] = [
     target: 3,
     suffix: '+',
     displayValue: '3+',
-    confirmNote: '[CONFIRM: all stats]',
   },
   {
     id: 'satisfaction-rate',
@@ -38,6 +34,5 @@ export const stats: StatItem[] = [
     target: 98,
     suffix: '%',
     displayValue: '98%',
-    confirmNote: '[CONFIRM: all stats]',
   },
 ];

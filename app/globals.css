@@ -1,38 +1,504 @@
 @import "tailwindcss";
 
+:root {
+  /* Engineered Luxury Core Tokens */
+  --bg: #134F42;
+  --bg-deep: #0D3A30;
+  --bg-ink: #0A2E26;
+
+  --gold: #D4AF5A;
+  --gold-light: #E8C878;
+  --bronze: #9A7340;
+
+  --ivory: #F3EFC8;
+  --ivory-70: rgba(243, 239, 200, 0.7);
+  --ivory-45: rgba(243, 239, 200, 0.45);
+  --ivory-12: rgba(243, 239, 200, 0.12);
+
+  /* Semantic aliases for inner pages & components */
+  --emerald: var(--bg);
+  --emerald-deep: var(--bg-deep);
+  --emerald-void: var(--bg-ink);
+  --emerald-light: #1A6354;
+  --emerald-soft: rgba(19, 79, 66, 0.78);
+
+  --cream: var(--ivory);
+  --cream-soft: var(--ivory-70);
+  --cream-muted: var(--ivory-45);
+  --cream-faint: var(--ivory-12);
+  --cream-border: var(--ivory-12);
+
+  --gold-bright: var(--gold-light);
+  --gold-deep: var(--bronze);
+  --gold-glow: rgba(212, 175, 90, 0.18);
+  --gold-border: rgba(212, 175, 90, 0.34);
+
+  /* Typography — bound via next/font CSS variables with safe fallbacks */
+  --font-wordmark: var(--font-cinzel), Georgia, 'Times New Roman', serif;
+  --font-display: var(--font-cormorant), Georgia, serif;
+  --font-body: var(--font-manrope), -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Fluid Type Scale */
+  --text-hero: clamp(3.25rem, 8.2vw, 8.75rem);
+  --text-title: clamp(2.5rem, 5vw, 5rem);
+  --text-subtitle: clamp(1.5rem, 2.5vw, 2.25rem);
+  --text-body: clamp(1rem, 1.15vw, 1.1875rem);
+  --text-mono: clamp(0.6875rem, 0.75vw, 0.75rem);
+
+  /* Layout & Spacing (8px scale) */
+  --container-max: 1280px;
+  --section-py: clamp(5.5rem, 10vw, 10.5rem);
+
+  /* Motion Curves */
+  --ease-expo-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-power-inout: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-editorial: var(--ease-expo-out);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
 html {
-  scroll-behavior: smooth;
+  scroll-behavior: auto;
   overflow-x: clip;
+  background-color: var(--bg);
 }
 
 body {
   margin: 0;
   padding: 0;
-  background-color: #FBFBDC;
-  color: #024F47;
-  font-family: 'Inter Tight', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background-color: var(--bg);
+  color: var(--ivory);
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  line-height: 1.6;
   overflow-x: clip;
   -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
-.animated-btn {
-  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+/* Global 3% Film Grain Overlay */
+.nexov-grain {
+  position: fixed;
+  inset: 0;
+  z-index: 9000;
+  pointer-events: none;
+  opacity: 0.03;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  background-repeat: repeat;
 }
 
-.animated-btn:hover {
-  transform: translateY(-2px);
+/* Faint 64px Blueprint Grid behind Technical Sections */
+.bg-blueprint-grid {
+  background-image:
+    linear-gradient(to right, rgba(243, 239, 200, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(243, 239, 200, 0.045) 1px, transparent 1px);
+  background-size: 64px 64px;
 }
 
-.animated-btn:active {
-  transform: translateY(0);
+.font-wordmark {
+  font-family: var(--font-wordmark);
 }
 
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-body {
+  font-family: var(--font-body);
+}
+
+.font-mono-tech {
+  font-family: var(--font-mono);
+  font-size: var(--text-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  line-height: 1.3;
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Container & Section Rhythm */
+.nexov-container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 4vw, 2.5rem);
+}
+
+.nexov-section {
+  padding-block: var(--section-py);
+  position: relative;
+}
+
+/* Glass Surface (only where a surface is needed; ≤ 4 per section) */
+.nexov-glass {
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  background-color: rgba(10, 46, 38, 0.5);
+  border: 1px solid var(--ivory-12);
+  border-radius: 22px;
+  transition: border-color 0.3s var(--ease-expo-out), box-shadow 0.35s var(--ease-expo-out), transform 0.35s var(--ease-expo-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .nexov-glass-hover:hover {
+    border-color: rgba(212, 175, 90, 0.48);
+    box-shadow: 0 20px 48px rgba(10, 46, 38, 0.45), 0 0 28px rgba(212, 175, 90, 0.08);
+    transform: translateY(-4px);
+  }
+}
+
+/* Visible gold focus rings across all interactive elements */
 a:focus-visible,
 button:focus-visible,
 input:focus-visible,
 select:focus-visible,
 textarea:focus-visible,
 [tabindex]:focus-visible {
-  outline: 2px solid #024F47;
+  outline: 2px solid var(--gold-light);
   outline-offset: 3px;
+}
+
+/* Section numerals & hairline dividers */
+.section-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--font-mono);
+  font-size: var(--text-mono);
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold-light);
+}
+
+.section-numeral {
+  font-family: var(--font-mono);
+  font-weight: 600;
+  color: var(--gold);
+  letter-spacing: 0.2em;
+}
+
+.hairline-rule {
+  height: 1px;
+  width: 100%;
+  background-color: var(--ivory-12);
+  transform-origin: left center;
+}
+
+.gold-hairline {
+  height: 1px;
+  width: 100%;
+  background: linear-gradient(90deg, transparent 0%, var(--gold) 25%, var(--gold-light) 50%, var(--gold) 75%, transparent 100%);
+  opacity: 0.5;
+  transform-origin: left center;
+}
+
+/* Masked Headline Reveal */
+.reveal-mask {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+  padding-bottom: 0.14em;
+  margin-bottom: -0.14em;
+}
+
+.reveal-mask-inner {
+  display: inline-block;
+  will-change: transform, opacity;
+}
+
+/* Micro-interaction 1: Gold Fill Sweep Button (left-to-right, arrow +4px, press scale 0.98) */
+.btn-gold,
+.btn-outline-cream,
+.btn-outline-emerald {
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 14px 28px;
+  border-radius: 999px;
+  font-family: var(--font-body);
+  font-size: 14px;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.22s var(--ease-expo-out), border-color 0.28s ease, color 0.28s ease, box-shadow 0.28s ease;
+}
+
+.btn-gold > *,
+.btn-outline-cream > *,
+.btn-outline-emerald > * {
+  position: relative;
+  z-index: 1;
+}
+
+.btn-gold::before,
+.btn-outline-cream::before,
+.btn-outline-emerald::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.42s var(--ease-expo-out);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.btn-gold {
+  border: 1px solid var(--gold);
+  background: linear-gradient(135deg, var(--gold-light) 0%, var(--gold) 65%, var(--bronze) 100%);
+  color: var(--bg-ink);
+  font-weight: 700;
+  box-shadow: 0 10px 28px rgba(10, 46, 38, 0.35);
+}
+
+.btn-gold::before {
+  background: linear-gradient(135deg, var(--ivory) 0%, var(--gold-light) 100%);
+}
+
+.btn-outline-cream {
+  border: 1px solid rgba(243, 239, 200, 0.24);
+  background: rgba(10, 46, 38, 0.42);
+  color: var(--ivory);
+  font-weight: 600;
+}
+
+.btn-outline-cream::before {
+  background: linear-gradient(135deg, var(--gold-light) 0%, var(--gold) 100%);
+}
+
+.btn-outline-emerald {
+  border: 1px solid var(--bg);
+  background: transparent;
+  color: var(--bg-ink);
+  font-weight: 700;
+}
+
+.btn-outline-emerald::before {
+  background: var(--bg);
+}
+
+.btn-arrow {
+  display: inline-block;
+  transition: transform 0.28s var(--ease-expo-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .btn-gold:hover::before,
+  .btn-outline-cream:hover::before,
+  .btn-outline-emerald:hover::before {
+    transform: scaleX(1);
+  }
+  .btn-gold:hover {
+    border-color: var(--gold-light);
+    box-shadow: 0 14px 36px rgba(212, 175, 90, 0.25);
+  }
+  .btn-outline-cream:hover {
+    border-color: var(--gold-light);
+    color: var(--bg-ink);
+  }
+  .btn-outline-emerald:hover {
+    color: var(--ivory);
+  }
+  .btn-gold:hover .btn-arrow,
+  .btn-outline-cream:hover .btn-arrow,
+  .btn-outline-emerald:hover .btn-arrow {
+    transform: translateX(4px);
+  }
+}
+
+.btn-gold:active,
+.btn-outline-cream:active,
+.btn-outline-emerald:active {
+  transform: scale(0.98);
+}
+
+/* Micro-interaction 2: Link Underline (draws L->R on enter, retracts R->L on leave) */
+.nexov-link-underline {
+  position: relative;
+}
+
+.nexov-link-underline::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -2px;
+  height: 1px;
+  background: linear-gradient(90deg, var(--gold), var(--gold-light));
+  transform: scaleX(0);
+  transform-origin: right center;
+  transition: transform 0.34s var(--ease-expo-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .nexov-link-underline:hover::after,
+  .nexov-link-underline.is-active::after {
+    transform: scaleX(1);
+    transform-origin: left center;
+  }
+}
+
+.nexov-link-underline.is-active::after {
+  transform: scaleX(1);
+  transform-origin: left center;
+}
+
+/* Skeleton Shimmer (never spinners) */
+@keyframes nexovSkeletonShimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.nexov-skeleton {
+  background: linear-gradient(90deg, rgba(243, 239, 200, 0.05) 25%, rgba(212, 175, 90, 0.14) 50%, rgba(243, 239, 200, 0.05) 75%);
+  background-size: 200% 100%;
+  animation: nexovSkeletonShimmer 1.8s ease-in-out infinite;
+}
+
+/* View Transitions API — Emerald Curtain Wipe */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.55s;
+  animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+/* Subtle horizontal scrollbar for mobile snap carousels */
+.nexov-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: var(--gold) var(--bg-ink);
+}
+.nexov-scrollbar::-webkit-scrollbar {
+  height: 6px;
+  width: 6px;
+}
+.nexov-scrollbar::-webkit-scrollbar-track {
+  background: var(--bg-ink);
+}
+.nexov-scrollbar::-webkit-scrollbar-thumb {
+  background: var(--gold);
+  border-radius: 999px;
+}
+
+/* Mobile menu body lock */
+html.menu-open,
+html.menu-open body {
+  overflow: hidden;
+}
+
+/* Reduced Motion Safety */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+  .btn-gold::before,
+  .btn-outline-cream::before,
+  .btn-outline-emerald::before,
+  .btn-arrow,
+  .nexov-link-underline::after,
+  .nexov-skeleton {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+/* =======================================================================
+   NEXOV PRELOADER
+   ======================================================================= */
+html.is-loading,
+html.is-loading body {
+  overflow: hidden;
+  height: 100%;
+}
+
+#nexov-preloader {
+  --emerald: #134F42;
+  --ivory: #F3EFC8;
+  --ivory-soft: rgba(243, 239, 200, 0.68);
+  --ivory-faint: rgba(243, 239, 200, 0.14);
+  --gold: #D4AF5A;
+  --gold-line: #9A7340;
+  --bronze: #9A7340;
+  --wordmark: var(--font-wordmark);
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  background: var(--emerald);
+  pointer-events: auto;
+}
+
+#nexov-preloader.is-opening {
+  background: transparent;
+  pointer-events: none;
+}
+
+#nexov-preloader #stage {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  overflow: visible;
+}
+
+#nexov-preloader .wm-letter {
+  font-family: var(--wordmark);
+  font-weight: 600;
+  font-size: 248px;
+  fill: var(--ivory);
+  stroke: var(--gold-line);
+  stroke-width: 4px;
+  paint-order: stroke fill;
+  stroke-linejoin: round;
+  user-select: none;
+}
+
+#nexov-preloader .pl-ui {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 0 16px clamp(28px, 6vh, 56px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  opacity: 0;
+}
+
+#nexov-preloader .pl-bar {
+  width: clamp(140px, 24vw, 300px);
+  height: 1px;
+  background: var(--ivory-faint);
+  position: relative;
+  overflow: hidden;
+}
+
+#nexov-preloader .pl-bar i {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, var(--bronze), var(--gold), var(--ivory));
+  transform-origin: left;
+  transform: scaleX(0);
+}
+
+#nexov-preloader .pl-count {
+  font-family: var(--wordmark);
+  font-size: 12px;
+  letter-spacing: 0.3em;
+  padding-left: 0.3em;
+  color: var(--ivory-soft);
+  font-variant-numeric: tabular-nums;
 }

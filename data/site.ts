@@ -24,6 +24,7 @@ export interface EcosystemBrand {
   step: string;
   name: string;
   role: string;
+  description: string;
   capabilities: string[];
   featured?: boolean;
 }
@@ -33,135 +34,112 @@ export interface ProcessStep {
   shortName: string;
   title: string;
   description: string;
+  deliverables: string[];
 }
 
 export interface SocialLink {
   name: string;
   label: string;
   href: string;
-  placeholder: string;
 }
 
 export const siteConfig = {
   brand: 'Nexov',
   logoText: 'NEXOV',
-  descriptor: 'Development Company',
-  founded: 'June 2023',
+  descriptor: 'Technology Solutions',
   location: 'Coimbatore, India',
   baseUrl: 'https://nexov.in',
   email: 'hello@nexov.in',
-  whatsapp: '[CONFIRM: phone, currently +91 98765 43210]',
+  whatsappNumber: '[WHATSAPP_NUMBER]',
   calendlyLabel: 'calendly.com/nexov',
   calendlyUrl: 'https://calendly.com/nexov',
   tagline:
-    'We design intuitive interfaces & develop user-centric digital experiences — where creativity meets technical expertise.',
-  secondaryLine: 'Passionate about crafting bold and memorable digital experiences.',
+    'We design intuitive interfaces & engineer user-centric digital experiences — where precision meets craft.',
+  secondaryLine: 'Passionate about crafting bold, fast, and memorable digital products.',
   seo: {
-    homeTitle: 'NEXOV — Development Company',
+    homeTitle: 'NEXOV — Technology Solutions & Digital Studio',
     homeDescription:
-      'Nexov designs and builds websites, web apps and mobile apps — UI/UX, full-stack development, branding and digital marketing.',
+      'Nexov designs and builds websites, web apps, mobile apps, UI/UX, full-stack and backend systems, branding, SEO, and digital marketing from Coimbatore, India.',
     keywords: [
       'web development',
       'mobile app development',
       'UI/UX design',
       'full stack development',
+      'custom software',
       'branding',
+      'SEO',
       'digital marketing',
       'Coimbatore',
     ],
   },
   navLinks: [
     { label: 'About', href: '/#about' },
-    { label: 'Services', href: '/#services' },
+    { label: 'Capabilities', href: '/#services' },
     { label: 'Works', href: '/#works' },
-    { label: 'Hire', href: '/#hire' },
+    { label: 'Stack', href: '/#stack' },
+    { label: 'Process', href: '/#process' },
   ] as NavLinkItem[],
   navCta: {
     label: 'Start a Project',
     href: '/#hire',
   },
   socials: [
-    {
-      name: 'GitHub',
-      label: 'github.com/nexov',
-      href: 'https://github.com/nexov',
-      placeholder: '[CONFIRM: all handles]',
-    },
-    {
-      name: 'LinkedIn',
-      label: 'linkedin.com/company/nexov',
-      href: 'https://linkedin.com/company/nexov',
-      placeholder: '[CONFIRM: all handles]',
-    },
-    {
-      name: 'Instagram',
-      label: 'instagram.com/nexov',
-      href: 'https://instagram.com/nexov',
-      placeholder: '[CONFIRM: all handles]',
-    },
-    {
-      name: 'X',
-      label: 'x.com/nexov',
-      href: 'https://x.com/nexov',
-      placeholder: '[CONFIRM: all handles]',
-    },
-    {
-      name: 'Discord',
-      label: 'discord.gg/nexov',
-      href: 'https://discord.gg/nexov',
-      placeholder: '[CONFIRM: all handles]',
-    },
+    { name: 'GitHub', label: 'github.com/nexov', href: 'https://github.com/nexov' },
+    { name: 'LinkedIn', label: 'linkedin.com/company/nexov', href: 'https://linkedin.com/company/nexov' },
+    { name: 'Instagram', label: 'instagram.com/nexov', href: 'https://instagram.com/nexov' },
+    { name: 'X', label: 'x.com/nexov', href: 'https://x.com/nexov' },
+    { name: 'Discord', label: 'discord.gg/nexov', href: 'https://discord.gg/nexov' },
   ] as SocialLink[],
   footerColumns: [
     {
       title: 'Company',
       links: [
         { label: 'About', href: '/#about' },
-        { label: 'Works', href: '/#works' },
-        { label: 'Experience', href: '/#experience' },
-        { label: 'Hire Us', href: '/#hire' },
+        { label: 'Selected Works', href: '/#works' },
+        { label: 'Our Process', href: '/#process' },
+        { label: 'Hire Nexov', href: '/#hire' },
       ],
     },
     {
-      title: 'Services',
+      title: 'Capabilities',
       links: [
         { label: 'UI/UX Design', href: '/#services' },
-        { label: 'Web Development', href: '/#services' },
+        { label: 'Web Design & Dev', href: '/#services' },
         { label: 'Mobile Apps', href: '/#services' },
-        { label: 'Branding', href: '/#services' },
-        { label: 'Digital Marketing', href: '/#services' },
+        { label: 'Full-Stack & APIs', href: '/#services' },
+        { label: 'Branding & SEO', href: '/#services' },
       ],
     },
     {
       title: 'Ecosystem',
       links: [
-        { label: 'Nexov Labs', href: '/#ecosystem' },
-        { label: 'Nexov Studio', href: '/#ecosystem' },
-        { label: 'Nexov Digital', href: '/#ecosystem' },
-        { label: 'Free Consultation', href: '/#hire' },
+        { label: 'Nexov Labs', href: '/#about' },
+        { label: 'Nexov Studio', href: '/#about' },
+        { label: 'Nexov Digital', href: '/#about' },
+        { label: 'Contact Page', href: '/contact' },
       ],
     },
   ] as FooterColumn[],
   footerBottom: {
-    copyright: '© 2023–2026 Nexov. All rights reserved.',
-    established: 'Est. June 2023',
+    copyright: '© Nexov. All rights reserved.',
     location: 'Coimbatore, India',
     links: [
       { label: 'Privacy Policy', href: '/privacy-policy' },
       { label: 'Terms of Service', href: '/terms-of-service' },
       { label: 'Contact', href: '/contact' },
     ] as FooterLinkItem[],
-    madeWith: 'Made with ♥ by Nexov',
+    madeWith: 'Crafted by Nexov',
   },
 };
 
 export const heroContent = {
-  eyebrow: 'Full Stack Development',
-  heading: 'We Build Digital Experiences',
+  eyebrow: 'Full-Stack Digital Engineering & Design',
+  headingLead: 'We Build Digital',
+  headingAccent: 'Experiences',
   subheading:
-    'Modern, fast, and visually stunning products crafted with precision and expertise.',
-  primaryCta: { label: 'Start a Project', href: '/#hire' },
-  secondaryCta: { label: 'Hire Us', href: '/#hire' },
+    'Modern, fast, and visually arresting websites, web apps, and mobile products engineered with precision from Coimbatore, India.',
+  primaryCta: { label: 'Build Your Brief', href: '/#hire' },
+  secondaryCta: { label: 'Explore Selected Works', href: '/#works' },
   highlights: [
     {
       title: 'UI/UX Design',
@@ -169,12 +147,12 @@ export const heroContent = {
       rating: '4.9',
     },
     {
-      title: 'Web Design',
+      title: 'Web Engineering',
       subtitle: 'From concept to launch',
       rating: '4.8',
     },
     {
-      title: 'Mobile App',
+      title: 'Mobile Apps',
       subtitle: 'iOS & Android delivered',
       rating: '4.9',
     },
@@ -183,18 +161,20 @@ export const heroContent = {
 
 export const aboutContent = {
   label: 'Who We Are',
+  headingLead: 'A Creative Mindset.',
+  headingAccent: 'An Engineering Approach.',
   description:
-    "At Nexov, we bring over three years of expertise in branding, web design, and user experience. We partner with ambitious businesses that want to stand out and make a lasting impression. Let's build something extraordinary together!",
+    'At Nexov, we pair brand craft with deep full-stack engineering. We partner with ambitious teams that refuse generic templates and want digital products built to stand out and perform.',
   techLogos: [
-    'Figma',
-    'HTML',
-    'CSS',
-    'JavaScript',
     'React',
+    'Next.js',
+    'TypeScript',
     'Tailwind CSS',
-    'Flutter',
-    'Swift',
     'Node.js',
+    'PostgreSQL',
+    'Flutter',
+    'React Native',
+    'Figma',
   ],
 };
 
@@ -203,50 +183,53 @@ export const ecosystemBrands: EcosystemBrand[] = [
     id: 'nexov',
     step: '01 · Core',
     name: 'Nexov',
-    role: 'Parent Brand',
+    role: 'Technology Solutions',
+    description: 'End-to-end architecture, consultation, and scalable software delivery.',
     capabilities: [
-      'Full Stack Development',
-      'Business Websites',
-      'Free Consultation',
-      'Coimbatore, India · Est. June 2023',
+      'Full-Stack Systems',
+      'Custom Software',
+      'Technical Architecture',
+      'Coimbatore, India',
     ],
   },
   {
     id: 'nexov-labs',
     step: '02 · Engineering',
     name: 'Nexov Labs',
-    role: 'Digital Product Development',
+    role: 'Product & Platform Engineering',
+    description: 'High-throughput web applications, native/cross-platform apps, and APIs.',
     capabilities: [
-      'Web App Dev',
-      'Mobile App Dev',
-      'Custom Software',
-      'Backend & API',
-      'PWA Development',
+      'Web App Engineering',
+      'iOS & Android Apps',
+      'REST & GraphQL APIs',
+      'Cloud & DevOps',
     ],
   },
   {
     id: 'nexov-studio',
     step: '03 · Design',
     name: 'Nexov Studio',
-    role: 'UI/UX & Brand Design',
+    role: 'UI/UX & Brand Systems',
+    description: 'Editorial interfaces, design systems, and unmistakable visual identities.',
     capabilities: [
-      'UI/UX Design',
-      'Web Design & Dev',
-      'Responsive Dev',
-      'Rebuild & Support',
+      'UI/UX Product Design',
+      'Design Systems',
+      'Brand Identity',
+      'Interactive Prototyping',
     ],
   },
   {
     id: 'nexov-digital',
     step: '04 · Growth',
     name: 'Nexov Digital',
-    role: 'Marketing & Growth',
+    role: 'SEO & Growth Engineering',
+    description: 'Technical search performance, conversion optimization, and digital campaigns.',
     featured: true,
     capabilities: [
-      'SEO Services',
+      'Technical & On-Page SEO',
       'Digital Marketing',
-      'Domain & Hosting',
-      'Growth Strategy',
+      'Conversion Analytics',
+      'Performance Audits',
     ],
   },
 ];
@@ -257,73 +240,67 @@ export const processSteps: ProcessStep[] = [
     shortName: 'Research & Discovery',
     title: '01 Research & Discovery',
     description:
-      'We dive deep into your business goals, target audience, and competitive landscape — gathering the insights needed to build something meaningful.',
+      'We dive deep into your business goals, target audience, and technical constraints — gathering the clarity required to build something lasting.',
+    deliverables: ['Product Goals', 'User Research', 'Technical Audit', 'Scope Blueprint'],
   },
   {
     number: '02',
-    shortName: 'Ideation & Planning',
-    title: '02 Ideation & Planning',
+    shortName: 'Ideation & Architecture',
+    title: '02 Ideation & Architecture',
     description:
-      'We map out the full architecture — wireframes, user flows, and a clear product roadmap — so every decision is intentional before a single pixel is placed.',
+      'We map out information architecture, user flows, wireframes, and system schemas so every decision is intentional before a single pixel or endpoint ships.',
+    deliverables: ['User Flows', 'Wireframes', 'Design Tokens', 'Data Schema'],
   },
   {
     number: '03',
-    shortName: 'Design & Development',
-    title: '03 Design & Development',
+    shortName: 'Design & Engineering',
+    title: '03 Design & Engineering',
     description:
-      'We craft high-fidelity UI, build scalable code architecture, and iterate fast — turning strategy into a polished, performant product.',
+      'We craft high-contrast interfaces and build modular, type-safe frontend, mobile, and backend systems in rapid, transparent sprints.',
+    deliverables: ['High-Fidelity UI', 'Frontend & Mobile', 'API & Database', 'Motion Polish'],
   },
   {
     number: '04',
-    shortName: 'Launch & Deliver',
-    title: '04 Launch & Deliver',
+    shortName: 'Launch & Growth',
+    title: '04 Launch & Growth',
     description:
-      "We deploy with precision, hand off with full documentation, and stay close after go-live — because a great product doesn't end at launch.",
+      'We deploy with strict performance and SEO verification, deliver clean documentation, and stay beside you to scale and iterate after launch.',
+    deliverables: ['Cloud Deploy', 'SEO & Speed', 'Clean Handover', 'Ongoing Support'],
   },
 ];
 
-export const hireContent = {
-  eyebrow: "Let's Work Together · Available for projects",
-  heading: 'Hire Nexov',
-  text: "We partner with ambitious teams to build digital products that perform and endure. Tell us what you're working on — we'll make it extraordinary.",
-  contactCards: [
-    {
-      label: 'Email',
-      value: 'hello@nexov.in',
-      href: 'mailto:hello@nexov.in',
-      isConfirm: false,
-    },
-    {
-      label: 'WhatsApp',
-      value: '[CONFIRM: phone, currently +91 98765 43210]',
-      href: null,
-      isConfirm: true,
-    },
-    {
-      label: 'Book a Call',
-      value: 'calendly.com/nexov',
-      href: 'https://calendly.com/nexov',
-      isConfirm: false,
-    },
+export const hireBriefConfig = {
+  eyebrow: 'Available for Select Projects',
+  headingLead: 'Build Your',
+  headingAccent: 'Brief',
+  subtitle:
+    'No long forms. Select what you are building in three quick steps and generate a ready-to-send brief in one tap.',
+  services: [
+    { id: 'website', label: 'Website', hint: 'Marketing & editorial sites' },
+    { id: 'web-app', label: 'Web App', hint: 'Dashboards & SaaS platforms' },
+    { id: 'mobile-app', label: 'Mobile App', hint: 'iOS & Android native/hybrid' },
+    { id: 'ui-ux', label: 'UI/UX', hint: 'Research, systems & Figma' },
+    { id: 'branding', label: 'Branding', hint: 'Identity, logo & guidelines' },
+    { id: 'marketing', label: 'Marketing', hint: 'SEO & growth campaigns' },
   ],
-  formTitle: 'Start a Project',
-  formNote: "We'll get back to you within 24 hours.",
-  servicesNeeded: [
-    'UI/UX Design',
-    'Web Design & Development',
-    'Mobile App Development',
-    'Branding & Identity',
-    'Digital Marketing',
-    'Full Stack Development',
-    'Free Consultation',
+  budgetStops: [
+    { value: 0, label: 'Under $1,000', tag: 'Starter' },
+    { value: 1, label: '$1,000 – $3,000', tag: 'Focused' },
+    { value: 2, label: '$3,000 – $8,000', tag: 'Growth' },
+    { value: 3, label: '$8,000 – $15,000', tag: 'Scale' },
+    { value: 4, label: '$15,000+', tag: 'Enterprise' },
   ],
-  budgetRanges: ['Under $500', '$500 – $2k', '$2k – $5k', '$5k+'],
-  submitLabel: 'Send Message',
+  timelines: [
+    { id: 'urgent', label: 'Urgent', detail: '2–3 weeks sprint' },
+    { id: '1-2-months', label: '1 to 2 months', detail: 'Standard release cadence' },
+    { id: '3-plus-months', label: '3+ months', detail: 'Full platform build' },
+    { id: 'flexible', label: 'Flexible', detail: 'Let’s plan together' },
+  ],
 };
 
 export const contactPageContent = {
-  eyebrow: 'Say hello',
-  heading: 'Contact',
-  text: 'Prefer email? Write to hello@nexov.in. Starting a project? Use the hire form.',
+  eyebrow: 'Direct Channels',
+  heading: 'Contact Nexov',
+  text: 'Prefer email? Write directly to hello@nexov.in or jump back to our 3-step Build Your Brief experience.',
   submitLabel: 'Send Message',
 };

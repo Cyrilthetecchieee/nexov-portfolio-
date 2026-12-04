@@ -1,891 +1,470 @@
-"use client";
+'use client';
 
-import React, { useState, useEffect } from 'react';
+import React, { useEffect, useRef } from 'react';
 import Link from 'next/link';
-import { motion } from 'framer-motion';
-import { siteConfig, heroContent } from '@/data/site';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import InnerHeader from '@/components/layout/InnerHeader';
+import { heroContent } from '@/data/site';
+import { MOTION_DURATION, MOTION_EASE } from '@/lib/motionConfig';
 
-const svgUrls = [
-  '/icons/1.svg',
-  '/icons/2.svg',
-  '/icons/3.svg',
-  '/icons/4.svg',
-  '/icons/5.svg',
-  '/icons/6.svg',
-  '/icons/7.svg',
-  '/icons/8.svg',
-  '/icons/9.svg',
-];
-
-const socialIcons = [
-  { rotate: '12.56deg', left: '-285px', top: '551px' },
-  { rotate: '12.56deg', left: '-202px', top: '575px' },
-  { rotate: '12.56deg', left: '-119px', top: '599px' },
-  { rotate: '12.56deg', left: '-36px', top: '623px' },
-  { rotate: '3.6deg', left: '47px', top: '647px' },
-  { rotate: '1.56deg', left: '134px', top: '662px' },
-  { rotate: '0deg', left: '220px', top: '665px' },
-  { rotate: '0.09deg', left: '307px', top: '662px' },
-  { rotate: '-9.48deg', left: '387px', top: '644px' },
-  { rotate: '-14.55deg', left: '470px', top: '619px' },
-  { rotate: '-21.55deg', left: '548px', top: '589px' },
-  { rotate: '-26.7deg', left: '626px', top: '548px' },
-  { rotate: '-35.98deg', left: '694px', top: '502px' },
-  { rotate: '-37.93deg', left: '764px', top: '449px' },
-  { rotate: '-37.93deg', left: '832px', top: '397px' },
-  { rotate: '-37.93deg', left: '900px', top: '345px' },
-  { rotate: '-36.97deg', left: '966px', top: '296px' },
-  { rotate: '-36.43deg', left: '1035px', top: '249px' },
-  { rotate: '-10.98deg', left: '1125px', top: '220px' },
-  { rotate: '2.44deg', left: '1234px', top: '225px' },
-  { rotate: '5.94deg', left: '1313px', top: '228px' },
-  { rotate: '12deg', left: '1396px', top: '236px' },
-  { rotate: '15.54deg', left: '1474px', top: '259px' },
-  { rotate: '15.2deg', left: '1550px', top: '284px' },
-  { rotate: '15.2deg', left: '1626px', top: '309px' },
-  { rotate: '15.2deg', left: '1702px', top: '334px' },
-  { rotate: '15.2deg', left: '1778px', top: '359px' },
-].map((icon, idx) => ({ ...icon, url: svgUrls[idx % 9] }));
-
-const scrollToSection = (href: string) => {
-  const hashIndex = href.indexOf('#');
-  const selector = hashIndex >= 0 ? href.slice(hashIndex) : href;
-  const el = document.querySelector(selector);
-  if (el) {
-    el.scrollIntoView({ behavior: 'smooth' });
+const scrollToHref = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
+  if (href.startsWith('/#')) {
+    e.preventDefault();
+    const sel = href.slice(1);
+    if (window.__nexovScrollTo) {
+      window.__nexovScrollTo(sel);
+    } else {
+      document.querySelector(sel)?.scrollIntoView({ behavior: 'smooth' });
+    }
   }
 };
 
-const Header = () => {
-  const [scale, setScale] = useState(1);
-  const [isMobile, setIsMobile] = useState(false);
-  const [isMenuOpen, setIsMenuOpen] = useState(false);
+/**
+ * 5.2 Hero Signature Visual — Layered-SVG Nexov Ribbon Knot
+ * - Ribbons draw themselves in on entrance
+ * - Slow breathing idle loop + sweeping gold specular highlight
+ * - Rotates subtly with scroll while shifting aside
+ */
+function NexovHeroKnot({ knotRef }: { knotRef: React.RefObject<HTMLDivElement | null> }) {
+  return (
+    <div
+      ref={knotRef}
+      className="relative flex items-center justify-center w-full max-w-[460px] mx-auto aspect-square select-none"
+      aria-hidden="true"
+    >
+      {/* Subtle gold radial aura behind the knot */}
+      <div
+        className="absolute inset-[14%] rounded-full pointer-events-none"
+        style={{
+          background:
+            'radial-gradient(circle, rgba(212, 175, 90, 0.22) 0%, rgba(19, 79, 66, 0.08) 52%, transparent 72%)',
+        }}
+      />
+
+      <svg
+        data-hero-knot-svg
+        width="440"
+        height="440"
+        viewBox="0 0 440 440"
+        className="w-full h-full overflow-visible"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <defs>
+          <linearGradient id="hero-ribbon-ivory" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stopColor="#F3EFC8" />
+            <stop offset="55%" stopColor="#DCD5AA" />
+            <stop offset="100%" stopColor="#A9A27C" />
+          </linearGradient>
+          <linearGradient id="hero-ribbon-gold" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stopColor="#E8C878" />
+            <stop offset="50%" stopColor="#D4AF5A" />
+            <stop offset="100%" stopColor="#9A7340" />
+          </linearGradient>
+          <linearGradient id="hero-specular" x1="-1" y1="0" x2="2" y2="1" gradientUnits="objectBoundingBox">
+            <stop offset="0%" stopColor="#FFFDF2" stopOpacity="0" />
+            <stop offset="46%" stopColor="#FFFDF2" stopOpacity="0" />
+            <stop offset="50%" stopColor="#FFFDF2" stopOpacity="0.65" />
+            <stop offset="54%" stopColor="#FFFDF2" stopOpacity="0" />
+            <stop offset="100%" stopColor="#FFFDF2" stopOpacity="0" />
+          </linearGradient>
+          <filter id="knot-depth" x="-15%" y="-15%" width="130%" height="130%">
+            <feDropShadow dx="0" dy="18" stdDeviation="18" floodColor="#0A2E26" floodOpacity="0.55" />
+          </filter>
+        </defs>
+
+        {/* Precision Outer Calibration Ring */}
+        <circle
+          cx="220"
+          cy="220"
+          r="194"
+          stroke="rgba(243, 239, 200, 0.12)"
+          strokeWidth="1"
+          strokeDasharray="3 9"
+        />
+        <path
+          d="M220 26L414 220L220 414L26 220L220 26Z"
+          stroke="rgba(212, 175, 90, 0.22)"
+          strokeWidth="1"
+        />
+
+        {/* Interwoven 4-Ribbon Nexov Knot */}
+        <g filter="url(#knot-depth)">
+          {/* Strand 1: Top-Left Outer (Ivory) */}
+          <path
+            data-knot-strand
+            d="M110 82 C 62 146, 134 218, 220 220 C 306 222, 348 294, 262 368"
+            stroke="url(#hero-ribbon-ivory)"
+            strokeWidth="26"
+            strokeLinecap="round"
+          />
+          {/* Strand 2: Top-Right Outer (Gold) */}
+          <path
+            data-knot-strand
+            d="M330 82 C 378 146, 306 218, 220 220 C 134 222, 92 294, 178 368"
+            stroke="url(#hero-ribbon-gold)"
+            strokeWidth="26"
+            strokeLinecap="round"
+          />
+          {/* Strand 3: Inner Cross Ivory */}
+          <path
+            data-knot-strand
+            d="M178 72 C 92 146, 134 218, 220 220 C 306 222, 378 294, 330 358"
+            stroke="url(#hero-ribbon-ivory)"
+            strokeWidth="24"
+            strokeLinecap="round"
+          />
+          {/* Strand 4: Inner Cross Gold (Overpass) */}
+          <path
+            data-knot-strand
+            d="M262 72 C 348 146, 306 218, 220 220 C 134 222, 62 294, 110 358"
+            stroke="url(#hero-ribbon-gold)"
+            strokeWidth="24"
+            strokeLinecap="round"
+          />
+
+          {/* Moving Gold Specular Highlight Overlay */}
+          <path
+            data-knot-specular
+            d="M262 72 C 348 146, 306 218, 220 220 C 134 222, 62 294, 110 358"
+            stroke="url(#hero-specular)"
+            strokeWidth="24"
+            strokeLinecap="round"
+          />
+        </g>
+
+        {/* Center Precision Pin */}
+        <circle cx="220" cy="220" r="8" fill="#0A2E26" stroke="#E8C878" strokeWidth="2" />
+      </svg>
+    </div>
+  );
+}
+
+/**
+ * 5.2 Hero ("The First 3 Seconds")
+ * - Left: Mono eyebrow, fluid serif headline (96-144px scale, one italic gold word), 1-line subhead, 2 CTAs
+ * - Right: Single signature visual (Nexov knot ribbon SVG) — zero dashboard cards or particles
+ * - Bottom: Slim hairline-separated 3 service ratings + animated vertical Scroll indicator
+ * - Scroll camera feel: headline scales down & fades slightly while knot drifts right
+ */
+export default function Header() {
+  const heroRef = useRef<HTMLElement>(null);
+  const headlineWrapRef = useRef<HTMLDivElement>(null);
+  const knotRef = useRef<HTMLDivElement>(null);
+  const scrollLineRef = useRef<HTMLSpanElement>(null);
 
   useEffect(() => {
-    const handleResize = () => {
-      const mobile = window.innerWidth <= 768;
-      setIsMobile(mobile);
+    gsap.registerPlugin(ScrollTrigger);
+    const root = heroRef.current;
+    if (!root) return;
 
-      if (mobile) {
-        setScale(1);
-      } else {
-        const availableWidth = window.innerWidth - 160;
-        let newScale = availableWidth / 1440;
-        const availableHeight = window.innerHeight;
-        const heightScale = availableHeight / 805;
-        newScale = Math.min(newScale, heightScale);
-        setScale(newScale);
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const isDesktop = window.matchMedia('(min-width: 768px)').matches;
+
+    const splitLines = root.querySelectorAll<HTMLElement>('[data-hero-line]');
+    const animEls = root.querySelectorAll<HTMLElement>('[data-hero-anim]');
+    const strands = root.querySelectorAll<SVGPathElement>('[data-knot-strand]');
+    const knotSvg = root.querySelector<SVGSVGElement>('[data-hero-knot-svg]');
+    const specular = root.querySelector<SVGPathElement>('[data-knot-specular]');
+
+    let entranceCtx: gsap.Context | null = null;
+    let scrollCtx: gsap.Context | null = null;
+
+    const playEntrance = () => {
+      if (reduceMotion) {
+        gsap.set([splitLines, animEls], { opacity: 1, y: 0, yPercent: 0 });
+        return;
       }
+
+      entranceCtx = gsap.context(() => {
+        const tl = gsap.timeline({ defaults: { ease: MOTION_EASE.entrance } });
+
+        tl.fromTo(
+          splitLines,
+          { yPercent: 105, opacity: 0 },
+          {
+            yPercent: 0,
+            opacity: 1,
+            duration: MOTION_DURATION.section,
+            stagger: MOTION_DURATION.stagger,
+            clearProps: 'transform,opacity',
+          },
+          0
+        );
+
+        tl.fromTo(
+          animEls,
+          { y: 24, opacity: 0 },
+          {
+            y: 0,
+            opacity: 1,
+            duration: MOTION_DURATION.element,
+            stagger: MOTION_DURATION.stagger,
+            clearProps: 'transform,opacity',
+          },
+          0.16
+        );
+
+        // Draw knot ribbons in smoothly
+        strands.forEach((strand, idx) => {
+          const len = strand.getTotalLength();
+          gsap.set(strand, { strokeDasharray: len, strokeDashoffset: len });
+          tl.to(
+            strand,
+            {
+              strokeDashoffset: 0,
+              duration: 1.25,
+              ease: MOTION_EASE.entrance,
+            },
+            0.1 + idx * 0.09
+          );
+        });
+
+        // Slow breathing idle loop on knot
+        if (knotSvg) {
+          gsap.to(knotSvg, {
+            scale: 1.03,
+            duration: 3.4,
+            repeat: -1,
+            yoyo: true,
+            ease: MOTION_EASE.ambient,
+          });
+        }
+
+        // Specular highlight subtle breath
+        if (specular) {
+          gsap.fromTo(
+            specular,
+            { opacity: 0.15 },
+            {
+              opacity: 0.85,
+              duration: 2.6,
+              repeat: -1,
+              yoyo: true,
+              ease: MOTION_EASE.ambient,
+            }
+          );
+        }
+
+        // Scroll indicator vertical gold line pulse
+        if (scrollLineRef.current) {
+          gsap.fromTo(
+            scrollLineRef.current,
+            { scaleY: 0, transformOrigin: 'top center' },
+            {
+              scaleY: 1,
+              duration: 1.35,
+              repeat: -1,
+              ease: MOTION_EASE.transition,
+            }
+          );
+        }
+      }, root);
     };
 
-    handleResize();
-    window.addEventListener('resize', handleResize);
-    return () => window.removeEventListener('resize', handleResize);
+    if (window.__nexovLoaded || !document.documentElement.classList.contains('is-loading')) {
+      playEntrance();
+    } else {
+      window.addEventListener('nexov:loaded', playEntrance, { once: true });
+    }
+
+    // Desktop camera-forward scroll parallax (disabled <768px and reduced motion)
+    if (!reduceMotion && isDesktop) {
+      scrollCtx = gsap.context(() => {
+        if (headlineWrapRef.current) {
+          gsap.to(headlineWrapRef.current, {
+            scale: 0.94,
+            opacity: 0.3,
+            y: -28,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: root,
+              start: 'top top',
+              end: 'bottom top',
+              scrub: true,
+            },
+          });
+        }
+        if (knotRef.current) {
+          gsap.to(knotRef.current, {
+            x: 42,
+            rotate: 14,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: root,
+              start: 'top top',
+              end: 'bottom top',
+              scrub: true,
+            },
+          });
+        }
+      }, root);
+    }
+
+    return () => {
+      window.removeEventListener('nexov:loaded', playEntrance);
+      if (entranceCtx) entranceCtx.revert();
+      if (scrollCtx) scrollCtx.revert();
+    };
   }, []);
 
+  const leadWords = heroContent.headingLead.split(' ');
+
   return (
-    <header
+    <section
       id="home"
-      style={
-        isMobile
-          ? {
-              ...styles.fullWidthWrapper,
-              height: 'auto',
-              minHeight: '100vh',
-              padding: '20px',
-              boxSizing: 'border-box',
-              position: 'relative',
-            }
-          : styles.fullWidthWrapper
-      }
+      ref={heroRef}
+      className="relative min-h-[100svh] flex flex-col justify-between overflow-hidden"
+      style={{
+        backgroundColor: 'var(--bg)',
+        backgroundImage:
+          'radial-gradient(ellipse 68% 58% at 76% 32%, rgba(212, 175, 90, 0.14) 0%, rgba(19, 79, 66, 0) 64%), linear-gradient(180deg, #134F42 0%, #134F42 78%, #0D3A30 100%)',
+      }}
     >
-      <style>{`
-        .cta-btn:hover {
-          opacity: 0.9;
-        }
+      <InnerHeader transparent />
 
-        @keyframes textSlideUp {
-          0% { transform: translateY(0); opacity: 1; }
-          40% { transform: translateY(-10px); opacity: 0; }
-          50% { transform: translateY(10px); opacity: 0; }
-          100% { transform: translateY(0); opacity: 1; }
-        }
-
-        .nav-item {
-          cursor: pointer;
-          text-decoration: none;
-        }
-        
-        .nav-item span {
-          display: inline-block;
-        }
-
-        .nav-item:hover span {
-          animation: textSlideUp 0.4s cubic-bezier(0.4, 0, 0.2, 1) forwards;
-        }
-      `}</style>
-
-      <div
-        style={
-          isMobile
-            ? {
-                width: '100%',
-                display: 'flex',
-                flexDirection: 'column',
-                alignItems: 'center',
-              }
-            : { ...styles.container, transform: `scale(${scale})` }
-        }
-      >
-        {/* Navigation Bar */}
-        <nav
-          aria-label="Primary Navigation"
-          style={
-            isMobile
-              ? {
-                  display: 'flex',
-                  position: 'absolute',
-                  top: 0,
-                  left: 0,
-                  width: '100%',
-                  padding: '20px',
-                  justifyContent: 'space-between',
-                  alignItems: 'center',
-                  boxSizing: 'border-box',
-                  zIndex: 50,
-                  backgroundColor: isMenuOpen ? '#FBFBDC' : 'transparent',
-                }
-              : styles.navBar
-          }
-        >
-          <Link href="/" style={{ ...styles.logoGroup, textDecoration: 'none' }}>
-            <svg width="22" height="20" viewBox="0 0 22 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-              <path d="M11 0L21.3923 10L11 20L0.607696 10L11 0Z" fill="#024F47" />
-              <path d="M11 4.5L16.5 10L11 15.5L5.5 10L11 4.5Z" fill="#FBFBDC" />
-            </svg>
-            <span style={styles.logoText}>{siteConfig.logoText}</span>
-          </Link>
-
-          {!isMobile && (
-            <div style={styles.menuGroup}>
-              {siteConfig.navLinks.map((item) => (
-                <a
-                  key={item.label}
-                  href={item.href}
-                  style={styles.menuItem}
-                  className="nav-item"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    scrollToSection(item.href);
-                  }}
-                >
-                  <div style={styles.menuDot} aria-hidden="true"></div>
-                  <span style={styles.menuText}>{item.label}</span>
-                </a>
-              ))}
+      <div className="nexov-container relative z-10 flex-1 flex flex-col justify-center pt-28 pb-10 md:pt-36 md:pb-12">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+          {/* Left Editorial Column */}
+          <div ref={headlineWrapRef} className="lg:col-span-7 flex flex-col items-start gap-6">
+            <div data-hero-anim className="font-mono-tech" style={{ color: 'var(--gold-light)' }}>
+              {heroContent.eyebrow}
             </div>
-          )}
 
-          {isMobile ? (
-            <button
-              type="button"
-              aria-label={isMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
-              aria-expanded={isMenuOpen}
+            <h1
+              className="font-display m-0 font-semibold tracking-[-0.01em]"
               style={{
-                cursor: 'pointer',
-                padding: '8px',
-                background: 'transparent',
-                border: 'none',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-              }}
-              onClick={() => setIsMenuOpen(!isMenuOpen)}
-            >
-              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#024F47" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                <line x1="4" y1="12" x2="20" y2="12"></line>
-                <line x1="4" y1="6" x2="20" y2="6"></line>
-                <line x1="4" y1="18" x2="20" y2="18"></line>
-              </svg>
-            </button>
-          ) : (
-            <a
-              href={siteConfig.navCta.href}
-              style={styles.startProject}
-              className="nav-item"
-              onClick={(e) => {
-                e.preventDefault();
-                scrollToSection(siteConfig.navCta.href);
+                fontSize: 'clamp(3.25rem, 7.6vw, 7.75rem)',
+                lineHeight: 0.96,
+                color: 'var(--ivory)',
               }}
             >
-              <div style={{ ...styles.menuDot, backgroundColor: '#024F47' }} aria-hidden="true"></div>
-              <span style={styles.startProjectText}>{siteConfig.navCta.label}</span>
-              <div style={{ ...styles.menuDot, backgroundColor: '#024F47' }} aria-hidden="true"></div>
-            </a>
-          )}
+              <span className="block">
+                {leadWords.slice(0, 2).map((word, idx) => (
+                  <React.Fragment key={`${word}-${idx}`}>
+                    <span className="reveal-mask">
+                      <span data-hero-line className="reveal-mask-inner">
+                        {word}
+                      </span>
+                    </span>
+                    {idx === 0 ? ' ' : null}
+                  </React.Fragment>
+                ))}
+              </span>{' '}
+              <span className="block">
+                {leadWords.slice(2).map((word, idx) => (
+                  <React.Fragment key={`${word}-${idx}`}>
+                    <span className="reveal-mask">
+                      <span data-hero-line className="reveal-mask-inner">
+                        {word}
+                      </span>
+                    </span>{' '}
+                  </React.Fragment>
+                ))}
+                <span className="reveal-mask">
+                  <em
+                    data-hero-line
+                    className="reveal-mask-inner italic font-semibold"
+                    style={{ color: 'var(--gold-light)' }}
+                  >
+                    {heroContent.headingAccent}
+                  </em>
+                </span>
+              </span>
+            </h1>
 
-          {/* Mobile Dropdown Menu */}
-          {isMobile && isMenuOpen && (
-            <div
-              style={{
-                position: 'absolute',
-                top: '72px',
-                left: 0,
-                width: '100%',
-                backgroundColor: '#FBFBDC',
-                display: 'flex',
-                flexDirection: 'column',
-                padding: '20px',
-                gap: '24px',
-                boxSizing: 'border-box',
-                borderBottom: '1px solid rgba(3, 79, 70, 0.1)',
-                boxShadow: '0 10px 15px -3px rgba(0,0,0,0.05)',
-              }}
+            <p
+              data-hero-anim
+              className="m-0 max-w-[54ch] text-[16px] md:text-[18.5px] leading-[1.6]"
+              style={{ color: 'var(--ivory-70)' }}
             >
-              {siteConfig.navLinks.map((item) => (
-                <a
-                  key={item.label}
-                  href={item.href}
-                  style={{ display: 'flex', alignItems: 'center', gap: '12px', cursor: 'pointer', textDecoration: 'none' }}
-                  onClick={(e) => {
-                    e.preventDefault();
-                    setIsMenuOpen(false);
-                    scrollToSection(item.href);
-                  }}
-                >
-                  <div style={{ width: '6px', height: '6px', backgroundColor: '#024F47', borderRadius: '50%' }} aria-hidden="true"></div>
-                  <span style={{ fontFamily: 'Inter Tight', fontSize: '18px', fontWeight: 500, color: '#024F47' }}>{item.label}</span>
-                </a>
-              ))}
-              <a
-                href={siteConfig.navCta.href}
-                style={{ ...styles.startProject, alignSelf: 'flex-start', marginTop: '10px', textDecoration: 'none' }}
-                onClick={(e) => {
-                  e.preventDefault();
-                  setIsMenuOpen(false);
-                  scrollToSection(siteConfig.navCta.href);
-                }}
+              {heroContent.subheading}
+            </p>
+
+            <div data-hero-anim className="flex flex-wrap items-center gap-4 pt-2">
+              <Link
+                href={heroContent.primaryCta.href}
+                onClick={(e) => scrollToHref(e, heroContent.primaryCta.href)}
+                className="btn-gold"
               >
-                <div style={{ ...styles.menuDot, backgroundColor: '#024F47' }} aria-hidden="true"></div>
-                <span style={styles.startProjectText}>{siteConfig.navCta.label}</span>
-              </a>
+                <span>{heroContent.primaryCta.label}</span>
+                <span className="btn-arrow" aria-hidden="true">→</span>
+              </Link>
+
+              <Link
+                href={heroContent.secondaryCta.href}
+                onClick={(e) => scrollToHref(e, heroContent.secondaryCta.href)}
+                className="btn-outline-cream"
+              >
+                <span>{heroContent.secondaryCta.label}</span>
+                <span className="btn-arrow" aria-hidden="true">→</span>
+              </Link>
             </div>
-          )}
-        </nav>
-
-        {/* Hero Content */}
-        <div
-          style={
-            isMobile
-              ? {
-                  display: 'flex',
-                  flexDirection: 'column',
-                  alignItems: 'center',
-                  textAlign: 'center',
-                  gap: '18px',
-                  width: '100%',
-                  paddingTop: '104px',
-                  paddingBottom: '28px',
-                  zIndex: 20,
-                }
-              : styles.heroContent
-          }
-        >
-          {/* Eyebrow */}
-          <div style={styles.eyebrowRow}>
-            <div style={styles.eyebrowSquare} aria-hidden="true"></div>
-            <span style={styles.eyebrowText}>{heroContent.eyebrow}</span>
           </div>
 
-          <motion.h1
-            style={
-              isMobile
-                ? {
-                    fontFamily: "'Goudy Old Style', 'Goudy Bookletter 1911', serif",
-                    fontWeight: 700,
-                    fontSize: '44px',
-                    lineHeight: '1.08',
-                    color: '#024F47',
-                    margin: 0,
-                  }
-                : styles.heroTitle
-            }
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, amount: 0.5 }}
-            variants={{
-              visible: { transition: { staggerChildren: 0.08 } },
-              hidden: {},
-            }}
-          >
-            {heroContent.heading.split(' ').map((word, i, arr) => (
-              <React.Fragment key={i}>
-                <span style={{ overflow: 'hidden', display: 'inline-flex', verticalAlign: 'top' }}>
-                  <motion.span
-                    variants={{
-                      hidden: { y: '-100%', opacity: 0 },
-                      visible: { y: 0, opacity: 1, transition: { duration: 0.6, ease: [0.22, 1, 0.36, 1] } },
-                    }}
-                  >
-                    {word}
-                  </motion.span>
-                </span>
-                {i < arr.length - 1 && ' '}
-              </React.Fragment>
-            ))}
-          </motion.h1>
-
-          <motion.p
-            style={
-              isMobile
-                ? {
-                    fontFamily: "'Inter Tight', sans-serif",
-                    fontWeight: 500,
-                    fontSize: '16px',
-                    lineHeight: '1.5',
-                    color: '#024F47',
-                    margin: 0,
-                    maxWidth: '520px',
-                  }
-                : styles.heroSubtitle
-            }
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, amount: 0.5 }}
-            variants={{
-              visible: { transition: { staggerChildren: 0.02, delayChildren: 0.25 } },
-              hidden: {},
-            }}
-          >
-            {heroContent.subheading.split(' ').map((word, i, arr) => (
-              <React.Fragment key={i}>
-                <span style={{ overflow: 'hidden', display: 'inline-flex', verticalAlign: 'top' }}>
-                  <motion.span
-                    variants={{
-                      hidden: { y: '-100%', opacity: 0 },
-                      visible: { y: 0, opacity: 1, transition: { duration: 0.5, ease: [0.22, 1, 0.36, 1] } },
-                    }}
-                  >
-                    {word}
-                  </motion.span>
-                </span>
-                {i < arr.length - 1 && ' '}
-              </React.Fragment>
-            ))}
-          </motion.p>
-
-          {/* Hero CTA Buttons */}
-          <div
-            style={
-              isMobile
-                ? {
-                    display: 'flex',
-                    flexWrap: 'wrap',
-                    justifyContent: 'center',
-                    alignItems: 'center',
-                    gap: '12px',
-                    marginTop: '4px',
-                  }
-                : styles.heroButtonsRow
-            }
-          >
-            <a
-              href={heroContent.primaryCta.href}
-              className="animated-btn"
-              style={isMobile ? { ...styles.ctaWrapper, marginTop: 0, textDecoration: 'none' } : { ...styles.ctaWrapper, textDecoration: 'none' }}
-              onClick={(e) => {
-                e.preventDefault();
-                scrollToSection(heroContent.primaryCta.href);
-              }}
-            >
-              <div style={styles.ctaIconCircle} aria-hidden="true">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <path d="M6 5L13 12L6 19" stroke="white" strokeWidth="2.5" strokeLinecap="square" strokeDasharray="4 5" />
-                  <path d="M13 5L20 12L13 19" stroke="white" strokeWidth="2.5" strokeLinecap="square" strokeDasharray="4 5" />
-                </svg>
-              </div>
-              <div style={styles.ctaTextPill}>
-                <span style={styles.ctaText}>{heroContent.primaryCta.label}</span>
-              </div>
-            </a>
-
-            <a
-              href={heroContent.secondaryCta.href}
-              className="animated-btn"
-              style={styles.secondaryCtaWrapper}
-              onClick={(e) => {
-                e.preventDefault();
-                scrollToSection(heroContent.secondaryCta.href);
-              }}
-            >
-              <span style={styles.secondaryCtaText}>{heroContent.secondaryCta.label}</span>
-            </a>
-          </div>
-
-          {/* 3 Highlight Cards */}
-          <div
-            style={
-              isMobile
-                ? {
-                    display: 'grid',
-                    gridTemplateColumns: 'repeat(auto-fit, minmax(175px, 1fr))',
-                    gap: '12px',
-                    width: '100%',
-                    marginTop: '8px',
-                    textAlign: 'left',
-                  }
-                : styles.highlightsGrid
-            }
-          >
-            {heroContent.highlights.map((card) => (
-              <div key={card.title} style={styles.highlightCard}>
-                <div style={styles.highlightTopRow}>
-                  <span style={styles.highlightTitle}>{card.title}</span>
-                  <span style={styles.highlightRating} aria-label={`Rated ${card.rating} out of 5`}>
-                    ★ {card.rating}
-                  </span>
-                </div>
-                <p style={styles.highlightSub}>{card.subtitle}</p>
-              </div>
-            ))}
+          {/* Right Signature Visual — Layered-SVG Nexov Knot Ribbon */}
+          <div className="lg:col-span-5">
+            <NexovHeroKnot knotRef={knotRef} />
           </div>
         </div>
-
-        {/* Curved Technology & Capability Icons - Hidden on Mobile */}
-        {!isMobile && (
-          <motion.div
-            style={styles.iconsContainer}
-            initial={{ y: 200, opacity: 0 }}
-            whileInView={{ y: 0, opacity: 1 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.8, delay: 0.6, ease: [0.22, 1, 0.36, 1] }}
-            aria-hidden="true"
-          >
-            {socialIcons.map((icon, idx) => {
-              const N = socialIcons.length;
-              const startIdx = idx + 1;
-
-              const getSequence = (arr: (number | string)[], sIdx: number) => {
-                const seq = [];
-                for (let i = 0; i <= arr.length; i++) {
-                  seq.push(arr[(sIdx + i) % arr.length]);
-                }
-                return seq;
-              };
-
-              const xSeq = getSequence(
-                socialIcons.map((s) => parseInt(s.left, 10)),
-                startIdx
-              );
-              const ySeq = getSequence(
-                socialIcons.map((s) => parseInt(s.top, 10)),
-                startIdx
-              );
-              const rotateSeq = getSequence(
-                socialIcons.map((s) => s.rotate),
-                startIdx
-              );
-
-              const segments = socialIcons.map((p1, i) => {
-                if (i === N - 1) return 0.0001;
-                const p2 = socialIcons[i + 1];
-                const dx = parseInt(p2.left, 10) - parseInt(p1.left, 10);
-                const dy = parseInt(p2.top, 10) - parseInt(p1.top, 10);
-                return Math.sqrt(dx * dx + dy * dy);
-              });
-
-              const totalDistance = segments.reduce((sum, val) => sum + val, 0);
-              const segmentTimes = segments.map((d) => d / totalDistance);
-
-              const times = [0];
-              let currentTime = 0;
-              for (let i = 0; i < N; i++) {
-                const currentSegmentIdx = (startIdx + i) % N;
-                currentTime += segmentTimes[currentSegmentIdx];
-                if (currentTime > 1) currentTime = 1;
-                times.push(currentTime);
-              }
-              times[times.length - 1] = 1;
-
-              return (
-                <motion.div
-                  key={idx}
-                  style={{
-                    position: 'absolute',
-                    left: 0,
-                    top: 0,
-                    width: '70.44px',
-                    height: '70.44px',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    zIndex: 10,
-                    opacity: 1,
-                  }}
-                  animate={{ x: xSeq, y: ySeq, rotate: rotateSeq, opacity: 1 }}
-                  transition={{ duration: 40, repeat: Infinity, ease: 'linear', times: times }}
-                >
-                  <img
-                    src={icon.url}
-                    alt=""
-                    style={{ width: '100%', height: '100%', objectFit: 'contain' }}
-                  />
-                </motion.div>
-              );
-            })}
-          </motion.div>
-        )}
-
-        {/* Hero Visual Container */}
-        <motion.div
-          style={
-            isMobile
-              ? {
-                  width: '100%',
-                  maxWidth: '460px',
-                  aspectRatio: '480 / 680',
-                  backgroundColor: '#024F47',
-                  borderRadius: '24px',
-                  overflow: 'hidden',
-                  position: 'relative',
-                }
-              : styles.heroImageContainer
-          }
-          initial={{ y: 100, opacity: 0 }}
-          whileInView={{ y: 0, opacity: 1 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.8, delay: 0.6, ease: [0.22, 1, 0.36, 1] }}
-        >
-          <div
-            style={
-              isMobile
-                ? {
-                    display: 'flex',
-                    flexDirection: 'row',
-                    justifyContent: 'center',
-                    alignItems: 'center',
-                    padding: '6px 12px',
-                    position: 'absolute',
-                    right: '12px',
-                    top: '12px',
-                    backgroundColor: '#FFFEFE',
-                    borderRadius: '999px',
-                    zIndex: 20,
-                    boxShadow: '0 4px 12px rgba(0,0,0,0.08)',
-                  }
-                : styles.viewsBadge
-            }
-          >
-            <span style={styles.viewsText}>{siteConfig.descriptor}</span>
-          </div>
-          <img
-            src="/visuals/hero-showcase.svg"
-            alt="NEXOV digital product and full-stack interface showcase"
-            style={isMobile ? { ...styles.heroImage, borderRadius: 'inherit' } : styles.heroImage}
-          />
-        </motion.div>
       </div>
-    </header>
+
+      {/* Bottom Slim Service Ratings Row + Scroll Indicator */}
+      <div className="nexov-container relative z-10 pb-8 md:pb-10">
+        <div
+          className="pt-6 border-t flex flex-col md:flex-row md:items-center justify-between gap-6"
+          style={{ borderColor: 'var(--ivory-12)' }}
+        >
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-5 sm:gap-0 sm:divide-x divide-[var(--ivory-12)] flex-1">
+            {heroContent.highlights.map((item, idx) => (
+              <div
+                key={item.title}
+                className={`flex items-baseline justify-between sm:justify-start gap-4 ${
+                  idx === 0 ? 'sm:pr-8' : idx === 1 ? 'sm:px-8' : 'sm:pl-8'
+                }`}
+              >
+                <div>
+                  <div className="text-[14px] font-semibold" style={{ color: 'var(--ivory)' }}>
+                    {item.title}
+                  </div>
+                  <div className="text-[12.5px]" style={{ color: 'var(--ivory-70)' }}>
+                    {item.subtitle}
+                  </div>
+                </div>
+                <span
+                  className="font-mono-tech tabular-nums shrink-0"
+                  style={{ color: 'var(--gold-light)' }}
+                  aria-label={`Rated ${item.rating} out of 5`}
+                >
+                  ★ {item.rating}
+                </span>
+              </div>
+            ))}
+          </div>
+
+          <a
+            href="#about"
+            onClick={(e) => scrollToHref(e, '/#about')}
+            className="hidden md:inline-flex items-center gap-3 no-underline shrink-0 pl-8"
+            style={{ color: 'var(--ivory-70)' }}
+            aria-label="Scroll to manifesto"
+          >
+            <span className="font-mono-tech text-[11px]">Scroll</span>
+            <span
+              className="relative h-8 w-[1px] overflow-hidden"
+              style={{ backgroundColor: 'var(--ivory-12)' }}
+              aria-hidden="true"
+            >
+              <span
+                ref={scrollLineRef}
+                className="absolute inset-0 block"
+                style={{ backgroundColor: 'var(--gold-light)' }}
+              />
+            </span>
+          </a>
+        </div>
+      </div>
+    </section>
   );
-};
-
-const styles: Record<string, React.CSSProperties> = {
-  fullWidthWrapper: {
-    width: '100%',
-    height: '100vh',
-    backgroundColor: '#FBFBDC',
-    display: 'flex',
-    justifyContent: 'center',
-    alignItems: 'center',
-    overflow: 'hidden',
-  },
-  container: {
-    width: '1440px',
-    height: '805px',
-    position: 'relative',
-    transformOrigin: 'center center',
-    flexShrink: 0,
-  },
-  navBar: {
-    display: 'flex',
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    position: 'absolute',
-    width: '100%',
-    height: '24px',
-    top: '30px',
-    left: '0px',
-    zIndex: 20,
-  },
-  logoGroup: {
-    display: 'flex',
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: '8px',
-    cursor: 'pointer',
-  },
-  logoText: {
-    fontFamily: "'Inter Tight', sans-serif",
-    fontWeight: 600,
-    fontSize: '22px',
-    textTransform: 'uppercase',
-    color: '#010101',
-    letterSpacing: '0.02em',
-  },
-  menuGroup: {
-    display: 'flex',
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: '32px',
-    position: 'absolute',
-    left: '50%',
-    transform: 'translateX(-50%)',
-  },
-  menuItem: {
-    display: 'flex',
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: '8px',
-    cursor: 'pointer',
-    transition: 'opacity 0.2s',
-    textDecoration: 'none',
-  },
-  menuDot: {
-    width: '6px',
-    height: '6px',
-    backgroundColor: '#010101',
-    borderRadius: '1px',
-  },
-  menuText: {
-    fontFamily: "'Inter Tight', sans-serif",
-    fontWeight: 500,
-    fontSize: '16px',
-    color: '#010101',
-  },
-  startProject: {
-    display: 'flex',
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: '8px',
-    cursor: 'pointer',
-    transition: 'opacity 0.2s',
-    textDecoration: 'none',
-  },
-  startProjectText: {
-    fontFamily: "'Inter Tight', sans-serif",
-    fontWeight: 500,
-    fontSize: '16px',
-    color: '#010101',
-  },
-  heroContent: {
-    display: 'flex',
-    flexDirection: 'column',
-    alignItems: 'flex-start',
-    gap: '14px',
-    position: 'absolute',
-    width: '700px',
-    left: '0px',
-    top: '94px',
-    zIndex: 20,
-  },
-  eyebrowRow: {
-    display: 'inline-flex',
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: '8px',
-  },
-  eyebrowSquare: {
-    width: '8px',
-    height: '8px',
-    backgroundColor: '#024F47',
-    borderRadius: '2px',
-  },
-  eyebrowText: {
-    fontFamily: "'Inter Tight', sans-serif",
-    fontWeight: 500,
-    fontSize: '16px',
-    lineHeight: '22px',
-    color: '#024F47',
-  },
-  heroTitle: {
-    width: '700px',
-    fontFamily: "'Goudy Old Style', 'Goudy Bookletter 1911', serif",
-    fontStyle: 'normal',
-    fontWeight: 700,
-    fontSize: '78px',
-    lineHeight: '76px',
-    letterSpacing: '-0.02em',
-    color: '#024F47',
-    margin: 0,
-  },
-  heroSubtitle: {
-    fontFamily: "'Inter Tight', sans-serif",
-    fontWeight: 400,
-    fontSize: '18px',
-    lineHeight: '1.55',
-    color: '#024F47',
-    margin: 0,
-    maxWidth: '520px',
-  },
-  heroButtonsRow: {
-    display: 'flex',
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: '12px',
-    marginTop: '4px',
-  },
-  ctaWrapper: {
-    boxSizing: 'border-box',
-    display: 'inline-flex',
-    flexDirection: 'row',
-    alignItems: 'center',
-    padding: '5px',
-    gap: '6px',
-    border: '1.5px solid #024F47',
-    borderRadius: '100px',
-    cursor: 'pointer',
-  },
-  ctaIconCircle: {
-    width: '48px',
-    height: '48px',
-    backgroundColor: '#024F47',
-    borderRadius: '50%',
-    display: 'flex',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  ctaTextPill: {
-    height: '48px',
-    padding: '0 26px',
-    backgroundColor: '#024F47',
-    borderRadius: '100px',
-    display: 'flex',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  ctaText: {
-    fontFamily: "'Goudy Bookletter 1911', 'Goudy Old Style', serif",
-    fontWeight: 700,
-    fontSize: '20px',
-    color: '#FFFEFE',
-    letterSpacing: '0.01em',
-    whiteSpace: 'nowrap',
-  },
-  secondaryCtaWrapper: {
-    boxSizing: 'border-box',
-    display: 'inline-flex',
-    alignItems: 'center',
-    justifyContent: 'center',
-    height: '60px',
-    padding: '0 28px',
-    border: '1.5px solid #024F47',
-    borderRadius: '100px',
-    backgroundColor: '#FFFFFF',
-    textDecoration: 'none',
-    cursor: 'pointer',
-  },
-  secondaryCtaText: {
-    fontFamily: "'Goudy Bookletter 1911', 'Goudy Old Style', serif",
-    fontWeight: 700,
-    fontSize: '20px',
-    color: '#024F47',
-    whiteSpace: 'nowrap',
-  },
-  highlightsGrid: {
-    display: 'grid',
-    gridTemplateColumns: 'repeat(3, 1fr)',
-    gap: '10px',
-    width: '532px',
-    marginTop: '8px',
-  },
-  highlightCard: {
-    backgroundColor: '#FFFFFF',
-    border: '1px solid rgba(2, 79, 71, 0.12)',
-    borderRadius: '16px',
-    padding: '12px 14px',
-    boxSizing: 'border-box',
-    boxShadow: '0 6px 18px rgba(2, 79, 71, 0.05)',
-    display: 'flex',
-    flexDirection: 'column',
-    gap: '4px',
-  },
-  highlightTopRow: {
-    display: 'flex',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    gap: '6px',
-  },
-  highlightTitle: {
-    fontFamily: "'Inter Tight', sans-serif",
-    fontWeight: 600,
-    fontSize: '14px',
-    color: '#024F47',
-    whiteSpace: 'nowrap',
-  },
-  highlightRating: {
-    fontFamily: "'Inter Tight', sans-serif",
-    fontWeight: 600,
-    fontSize: '12px',
-    color: '#024F47',
-    backgroundColor: '#FBFBDC',
-    padding: '2px 7px',
-    borderRadius: '999px',
-    whiteSpace: 'nowrap',
-  },
-  highlightSub: {
-    fontFamily: "'Inter Tight', sans-serif",
-    fontWeight: 400,
-    fontSize: '12px',
-    lineHeight: '1.35',
-    color: '#024F47',
-    opacity: 0.85,
-    margin: 0,
-  },
-  iconsContainer: {
-    position: 'absolute',
-    width: '1600px',
-    height: '805px',
-    left: '-80px',
-    top: '0px',
-    pointerEvents: 'none',
-  },
-  heroImageContainer: {
-    position: 'absolute',
-    width: '480px',
-    height: '680px',
-    right: '0px',
-    bottom: '0px',
-    backgroundColor: '#024F47',
-    borderRadius: '40px 40px 0px 0px',
-    zIndex: 15,
-  },
-  heroImage: {
-    width: '100%',
-    height: '100%',
-    objectFit: 'cover',
-    borderRadius: '40px 40px 0px 0px',
-  },
-  viewsBadge: {
-    display: 'flex',
-    flexDirection: 'row',
-    justifyContent: 'center',
-    alignItems: 'center',
-    padding: '8px 20px',
-    position: 'absolute',
-    right: '24px',
-    top: '24px',
-    backgroundColor: '#FFFEFE',
-    borderRadius: '999px',
-    zIndex: 20,
-    boxShadow: '0 4px 12px rgba(0,0,0,0.08)',
-  },
-  viewsText: {
-    fontFamily: "'Inter Tight', sans-serif",
-    fontWeight: 600,
-    fontSize: '14px',
-    color: '#024F47',
-  },
-};
-
-export default Header;
+}

@@ -4,6 +4,8 @@ import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
 import InnerHeader from '@/components/layout/InnerHeader';
 import Footer from '@/components/templates/smm-agency-landing-page-growlio/Footer Growlio';
+import ProjectVisualMockup from '@/components/ui/ProjectVisualMockup';
+import TechLogoIcon from '@/components/ui/TechLogoIcon';
 import { projects, getProjectBySlug, getNextProject } from '@/data/projects';
 import { getTestimonialById } from '@/data/testimonials';
 import { siteConfig } from '@/data/site';
@@ -23,17 +25,13 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const project = getProjectBySlug(slug);
 
   if (!project) {
-    return {
-      title: 'Project Not Found',
-    };
+    return { title: 'Project Not Found' };
   }
 
   return {
     title: `${project.title} — ${project.category} Case Study`,
     description: `${project.title} (${project.category}, ${project.year}) for ${project.client} by ${siteConfig.brand}.`,
-    alternates: {
-      canonical: `/works/${project.slug}`,
-    },
+    alternates: { canonical: `/works/${project.slug}` },
     openGraph: {
       title: `${project.title} | ${siteConfig.logoText}`,
       description: `${project.title} (${project.category}) for ${project.client}.`,
@@ -54,55 +52,37 @@ export default async function ProjectCaseStudyPage({ params }: PageProps) {
   const nextProject = getNextProject(project.slug);
 
   return (
-    <div style={{ minHeight: '100vh', backgroundColor: '#FBFBDC', color: '#024F47' }}>
+    <div style={{ minHeight: '100vh', backgroundColor: 'var(--emerald-void)', color: 'var(--cream)' }}>
       <InnerHeader />
 
-      <main style={{ maxWidth: '1120px', margin: '0 auto', padding: '48px 20px 96px', boxSizing: 'border-box' }}>
-        {/* Back Link */}
+      <main className="mx-auto max-w-[1160px] px-5 py-12 md:px-8 md:py-16">
         <Link
-          href="/#works-grid"
-          style={{
-            display: 'inline-flex',
-            alignItems: 'center',
-            gap: '8px',
-            fontFamily: "'Inter Tight', sans-serif",
-            fontWeight: 600,
-            fontSize: '15px',
-            color: '#024F47',
-            textDecoration: 'none',
-            marginBottom: '28px',
-          }}
+          href="/#works"
+          className="nexov-link-underline inline-flex items-center gap-2 font-mono-tech no-underline mb-10"
+          style={{ color: 'var(--gold-light)' }}
         >
           <span aria-hidden="true">←</span>
-          <span>Back to All Works</span>
+          <span>Back to Selected Works</span>
         </Link>
 
-        {/* Header + Meta Row */}
-        <header style={{ display: 'flex', flexDirection: 'column', gap: '20px', marginBottom: '36px' }}>
-          <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '10px' }}>
+        {/* Header + Meta */}
+        <header className="flex flex-col gap-5 mb-10">
+          <div className="flex flex-wrap items-center gap-3">
             <span
+              className="rounded-full px-3.5 py-1 text-[12px] font-wordmark font-semibold tracking-[0.14em]"
               style={{
-                backgroundColor: '#024F47',
-                color: '#FBFBDC',
-                padding: '6px 14px',
-                borderRadius: '999px',
-                fontFamily: "'Inter Tight', sans-serif",
-                fontWeight: 600,
-                fontSize: '13px',
+                background: 'linear-gradient(135deg, var(--gold-bright), var(--gold))',
+                color: 'var(--emerald-void)',
               }}
             >
               Project {project.number}
             </span>
             <span
+              className="rounded-full px-3.5 py-1 text-[12px] font-semibold"
               style={{
-                backgroundColor: '#FFFFFF',
-                color: '#024F47',
-                padding: '6px 14px',
-                borderRadius: '999px',
-                border: '1px solid rgba(2, 79, 71, 0.14)',
-                fontFamily: "'Inter Tight', sans-serif",
-                fontWeight: 600,
-                fontSize: '13px',
+                backgroundColor: 'rgba(207, 162, 76, 0.14)',
+                border: '1px solid var(--gold-border)',
+                color: 'var(--gold-bright)',
               }}
             >
               {project.category}
@@ -110,189 +90,129 @@ export default async function ProjectCaseStudyPage({ params }: PageProps) {
           </div>
 
           <h1
+            className="font-display m-0 font-semibold tracking-[-0.02em]"
             style={{
-              fontFamily: "'Goudy Old Style', 'Goudy Bookletter 1911', serif",
-              fontWeight: 700,
               fontSize: 'clamp(40px, 6vw, 72px)',
-              lineHeight: 1.05,
-              letterSpacing: '-0.02em',
-              color: '#024F47',
-              margin: 0,
+              lineHeight: 1.03,
+              color: 'var(--cream)',
             }}
           >
             {project.title}
           </h1>
 
-          {/* Meta Row: Client / Year / Category / Live URL */}
           <div
-            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"
+            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 rounded-[24px] p-6"
             style={{
-              backgroundColor: '#FFFFFF',
-              borderRadius: '24px',
-              padding: '24px',
-              border: '1px solid rgba(2, 79, 71, 0.1)',
+              backgroundColor: 'var(--emerald-deep)',
+              border: '1px solid var(--gold-border)',
             }}
           >
             <div>
-              <p style={{ margin: '0 0 4px', fontSize: '12px', textTransform: 'uppercase', letterSpacing: '0.06em', color: '#688783', fontWeight: 600 }}>
+              <p className="m-0 mb-1 text-[11px] uppercase tracking-[0.1em] font-semibold" style={{ color: 'var(--gold)' }}>
                 Client
               </p>
-              <p style={{ margin: 0, fontSize: '17px', fontWeight: 600, color: '#024F47' }}>
+              <p className="m-0 text-[16px] font-semibold" style={{ color: 'var(--cream)' }}>
                 {project.client}
               </p>
             </div>
             <div>
-              <p style={{ margin: '0 0 4px', fontSize: '12px', textTransform: 'uppercase', letterSpacing: '0.06em', color: '#688783', fontWeight: 600 }}>
+              <p className="m-0 mb-1 text-[11px] uppercase tracking-[0.1em] font-semibold" style={{ color: 'var(--gold)' }}>
                 Year
               </p>
-              <p style={{ margin: 0, fontSize: '17px', fontWeight: 600, color: '#024F47' }}>
+              <p className="m-0 text-[16px] font-semibold" style={{ color: 'var(--cream)' }}>
                 {project.year}
               </p>
             </div>
             <div>
-              <p style={{ margin: '0 0 4px', fontSize: '12px', textTransform: 'uppercase', letterSpacing: '0.06em', color: '#688783', fontWeight: 600 }}>
+              <p className="m-0 mb-1 text-[11px] uppercase tracking-[0.1em] font-semibold" style={{ color: 'var(--gold)' }}>
                 Category
               </p>
-              <p style={{ margin: 0, fontSize: '17px', fontWeight: 600, color: '#024F47' }}>
+              <p className="m-0 text-[16px] font-semibold" style={{ color: 'var(--cream)' }}>
                 {project.category}
               </p>
             </div>
             <div>
-              <p style={{ margin: '0 0 4px', fontSize: '12px', textTransform: 'uppercase', letterSpacing: '0.06em', color: '#688783', fontWeight: 600 }}>
-                Live URL
+              <p className="m-0 mb-1 text-[11px] uppercase tracking-[0.1em] font-semibold" style={{ color: 'var(--gold)' }}>
+                Live Reference
               </p>
-              <p style={{ margin: 0, fontSize: '15px', fontWeight: 500, color: '#024F47' }}>
+              <p className="m-0 text-[14px] font-medium truncate" style={{ color: 'var(--cream-soft)' }}>
                 {project.liveUrl}
               </p>
             </div>
           </div>
         </header>
 
-        {/* Cover Block */}
+        {/* Bespoke Interactive Showcase Mockup */}
         <section
-          aria-label="Project Cover"
+          aria-label="Project Interface Preview"
+          className="w-full aspect-[16/9] max-h-[460px] rounded-[28px] overflow-hidden mb-10"
           style={{
-            width: '100%',
-            minHeight: '300px',
-            borderRadius: '24px',
-            background: 'linear-gradient(135deg, #024F47 0%, #033C36 60%, #1A1B1B 100%)',
-            padding: '36px',
-            boxSizing: 'border-box',
-            display: 'flex',
-            flexDirection: 'column',
-            justifyContent: 'space-between',
-            marginBottom: '36px',
-            color: '#FBFBDC',
+            border: '1px solid var(--gold-border)',
+            boxShadow: '0 24px 60px rgba(0, 0, 0, 0.35)',
           }}
         >
-          <span
-            style={{
-              backgroundColor: 'rgba(255,255,255,0.12)',
-              padding: '6px 14px',
-              borderRadius: '999px',
-              width: 'fit-content',
-              fontSize: '13px',
-              fontWeight: 500,
-            }}
-          >
-            {project.coverImage}
-          </span>
-
-          <div>
-            <p style={{ margin: '0 0 6px', fontSize: '14px', color: '#80DEBB', fontWeight: 600 }}>
-              {project.client} · {project.year}
-            </p>
-            <h2
-              style={{
-                margin: 0,
-                fontFamily: "'Goudy Old Style', 'Goudy Bookletter 1911', serif",
-                fontSize: 'clamp(28px, 4vw, 44px)',
-                fontWeight: 700,
-                color: '#FEFFFF',
-              }}
-            >
-              {project.title}
-            </h2>
-          </div>
+          <ProjectVisualMockup project={project} />
         </section>
 
         {/* Overview + Challenge + Solution */}
         <div className="grid grid-cols-1 gap-6 mb-8">
           <section
-            style={{
-              backgroundColor: '#FFFFFF',
-              borderRadius: '24px',
-              padding: '28px',
-              border: '1px solid rgba(2, 79, 71, 0.1)',
-            }}
+            className="rounded-[24px] p-7"
+            style={{ backgroundColor: 'var(--emerald-deep)', border: '1px solid var(--cream-faint)' }}
           >
-            <h2 style={{ margin: '0 0 10px', fontFamily: "'Goudy Old Style', 'Goudy Bookletter 1911', serif", fontSize: '28px', color: '#024F47' }}>
+            <h2 className="font-display m-0 mb-2.5 text-[28px] font-semibold" style={{ color: 'var(--gold-bright)' }}>
               Overview
             </h2>
-            <p style={{ margin: 0, fontSize: '16px', lineHeight: '26px', color: '#024F47' }}>
+            <p className="m-0 text-[16px] leading-[1.7]" style={{ color: 'var(--cream)' }}>
               {project.shortDescription}
             </p>
           </section>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <section
-              style={{
-                backgroundColor: '#FFFFFF',
-                borderRadius: '24px',
-                padding: '28px',
-                border: '1px solid rgba(2, 79, 71, 0.1)',
-              }}
+              className="rounded-[24px] p-7"
+              style={{ backgroundColor: 'var(--emerald-deep)', border: '1px solid var(--cream-faint)' }}
             >
-              <h2 style={{ margin: '0 0 10px', fontFamily: "'Goudy Old Style', 'Goudy Bookletter 1911', serif", fontSize: '28px', color: '#024F47' }}>
+              <h2 className="font-display m-0 mb-2.5 text-[28px] font-semibold" style={{ color: 'var(--gold-bright)' }}>
                 The Challenge
               </h2>
-              <p style={{ margin: 0, fontSize: '16px', lineHeight: '26px', color: '#024F47' }}>
+              <p className="m-0 text-[15px] leading-[1.7]" style={{ color: 'var(--cream-soft)' }}>
                 {project.challenge}
               </p>
             </section>
 
             <section
-              style={{
-                backgroundColor: '#FFFFFF',
-                borderRadius: '24px',
-                padding: '28px',
-                border: '1px solid rgba(2, 79, 71, 0.1)',
-              }}
+              className="rounded-[24px] p-7"
+              style={{ backgroundColor: 'var(--emerald-deep)', border: '1px solid var(--cream-faint)' }}
             >
-              <h2 style={{ margin: '0 0 10px', fontFamily: "'Goudy Old Style', 'Goudy Bookletter 1911', serif", fontSize: '28px', color: '#024F47' }}>
+              <h2 className="font-display m-0 mb-2.5 text-[28px] font-semibold" style={{ color: 'var(--gold-bright)' }}>
                 The Solution
               </h2>
-              <p style={{ margin: 0, fontSize: '16px', lineHeight: '26px', color: '#024F47' }}>
+              <p className="m-0 text-[15px] leading-[1.7]" style={{ color: 'var(--cream-soft)' }}>
                 {project.solution}
               </p>
             </section>
           </div>
         </div>
 
-        {/* Services Delivered, Tech Stack & Results */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+        {/* Deliverables, Stack & Outcomes */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
           <section
-            style={{
-              backgroundColor: '#FFFFFF',
-              borderRadius: '24px',
-              padding: '24px',
-              border: '1px solid rgba(2, 79, 71, 0.1)',
-            }}
+            className="rounded-[24px] p-6"
+            style={{ backgroundColor: 'var(--emerald-deep)', border: '1px solid var(--cream-faint)' }}
           >
-            <h2 style={{ margin: '0 0 12px', fontFamily: "'Goudy Old Style', 'Goudy Bookletter 1911', serif", fontSize: '24px', color: '#024F47' }}>
+            <h2 className="font-display m-0 mb-4 text-[24px] font-semibold" style={{ color: 'var(--cream)' }}>
               Services Delivered
             </h2>
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
-              {project.servicesDelivered.map((item, idx) => (
+            <div className="flex flex-wrap gap-2">
+              {project.servicesDelivered.map((item) => (
                 <span
-                  key={idx}
+                  key={item}
+                  className="rounded-full px-3.5 py-1.5 text-[12px] font-semibold"
                   style={{
-                    padding: '6px 12px',
-                    borderRadius: '999px',
-                    backgroundColor: '#F7F6F6',
-                    fontSize: '13px',
-                    fontWeight: 500,
-                    color: '#024F47',
+                    backgroundColor: 'rgba(251, 251, 220, 0.08)',
+                    border: '1px solid var(--cream-faint)',
+                    color: 'var(--cream)',
                   }}
                 >
                   {item}
@@ -302,227 +222,95 @@ export default async function ProjectCaseStudyPage({ params }: PageProps) {
           </section>
 
           <section
-            style={{
-              backgroundColor: '#FFFFFF',
-              borderRadius: '24px',
-              padding: '24px',
-              border: '1px solid rgba(2, 79, 71, 0.1)',
-            }}
+            className="rounded-[24px] p-6"
+            style={{ backgroundColor: 'var(--emerald-deep)', border: '1px solid var(--cream-faint)' }}
           >
-            <h2 style={{ margin: '0 0 12px', fontFamily: "'Goudy Old Style', 'Goudy Bookletter 1911', serif", fontSize: '24px', color: '#024F47' }}>
+            <h2 className="font-display m-0 mb-4 text-[24px] font-semibold" style={{ color: 'var(--cream)' }}>
               Tech Stack
             </h2>
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
-              {project.techStack.map((item, idx) => (
+            <div className="flex flex-wrap gap-2">
+              {project.techStack.map((tech) => (
                 <span
-                  key={idx}
+                  key={tech}
+                  className="inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-[12px] font-semibold"
                   style={{
-                    padding: '6px 12px',
-                    borderRadius: '999px',
-                    backgroundColor: '#F7F6F6',
-                    fontSize: '13px',
-                    fontWeight: 500,
-                    color: '#024F47',
+                    backgroundColor: 'rgba(207, 162, 76, 0.14)',
+                    border: '1px solid var(--gold-border)',
+                    color: 'var(--cream)',
                   }}
                 >
-                  {item}
+                  <span style={{ color: 'var(--gold-bright)' }}>
+                    <TechLogoIcon nameOrId={tech} size={14} />
+                  </span>
+                  <span>{tech}</span>
                 </span>
               ))}
             </div>
           </section>
 
           <section
-            style={{
-              backgroundColor: '#FFFFFF',
-              borderRadius: '24px',
-              padding: '24px',
-              border: '1px solid rgba(2, 79, 71, 0.1)',
-            }}
+            className="rounded-[24px] p-6"
+            style={{ backgroundColor: 'var(--emerald-deep)', border: '1px solid var(--gold-border)' }}
           >
-            <h2 style={{ margin: '0 0 12px', fontFamily: "'Goudy Old Style', 'Goudy Bookletter 1911', serif", fontSize: '24px', color: '#024F47' }}>
-              Results
+            <h2 className="font-display m-0 mb-4 text-[24px] font-semibold" style={{ color: 'var(--gold-bright)' }}>
+              Key Results
             </h2>
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
-              {project.results.map((item, idx) => (
-                <span
-                  key={idx}
-                  style={{
-                    padding: '6px 12px',
-                    borderRadius: '999px',
-                    backgroundColor: '#F7F6F6',
-                    fontSize: '13px',
-                    fontWeight: 500,
-                    color: '#024F47',
-                  }}
-                >
-                  {item}
-                </span>
+            <ul className="m-0 p-0 list-none flex flex-col gap-2.5">
+              {project.results.map((res) => (
+                <li key={res} className="flex items-start gap-2.5 text-[13px] font-medium" style={{ color: 'var(--cream)' }}>
+                  <span className="h-1.5 w-1.5 rotate-45 mt-1.5 shrink-0" style={{ backgroundColor: 'var(--gold-bright)' }} />
+                  <span>{res}</span>
+                </li>
               ))}
-            </div>
+            </ul>
           </section>
         </div>
-
-        {/* Gallery */}
-        <section
-          style={{
-            backgroundColor: '#FFFFFF',
-            borderRadius: '24px',
-            padding: '28px',
-            border: '1px solid rgba(2, 79, 71, 0.1)',
-            marginBottom: '36px',
-          }}
-        >
-          <h2 style={{ margin: '0 0 16px', fontFamily: "'Goudy Old Style', 'Goudy Bookletter 1911', serif", fontSize: '28px', color: '#024F47' }}>
-            Gallery
-          </h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            {project.gallery.map((item, idx) => (
-              <div
-                key={idx}
-                style={{
-                  borderRadius: '16px',
-                  backgroundColor: '#F7F6F6',
-                  padding: '32px 24px',
-                  border: '1px dashed rgba(2, 79, 71, 0.25)',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  fontFamily: "'Inter Tight', sans-serif",
-                  fontSize: '14px',
-                  fontWeight: 500,
-                  color: '#024F47',
-                }}
-              >
-                {item}
-              </div>
-            ))}
-          </div>
-        </section>
 
         {/* Linked Testimonial */}
         {linkedTestimonial && (
           <section
-            aria-label="Client Testimonial"
+            className="rounded-[24px] p-7 md:p-8 mb-10"
             style={{
-              backgroundColor: '#024F47',
-              color: '#FBFBDC',
-              borderRadius: '24px',
-              padding: '36px',
-              marginBottom: '36px',
-              display: 'flex',
-              flexDirection: 'column',
-              gap: '20px',
+              backgroundColor: 'var(--cream)',
+              color: 'var(--emerald-void)',
             }}
           >
-            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '12px' }}>
-              <span
-                style={{
-                  backgroundColor: 'rgba(251, 251, 220, 0.14)',
-                  color: '#FBFBDC',
-                  padding: '5px 14px',
-                  borderRadius: '999px',
-                  fontSize: '13px',
-                  fontWeight: 600,
-                }}
-              >
-                {linkedTestimonial.category} · Client Testimonial
-              </span>
-              <span aria-label={`${linkedTestimonial.rating} out of 5 stars`} style={{ color: '#FBBF25', fontSize: '18px', letterSpacing: '2px' }}>
-                {'★'.repeat(linkedTestimonial.rating)}
-              </span>
+            <div className="text-[12px] font-bold uppercase tracking-[0.12em] mb-2" style={{ color: 'var(--gold-deep)' }}>
+              Client Feedback · {'★'.repeat(linkedTestimonial.rating)}
             </div>
-
-            <blockquote
-              style={{
-                margin: 0,
-                fontFamily: "'Goudy Old Style', 'Goudy Bookletter 1911', serif",
-                fontSize: 'clamp(22px, 3vw, 30px)',
-                lineHeight: 1.35,
-                color: '#FEFFFF',
-              }}
-            >
+            <blockquote className="font-display m-0 text-[24px] md:text-[28px] leading-[1.3] font-semibold">
               “{linkedTestimonial.quote}”
             </blockquote>
-
-            <div style={{ display: 'flex', alignItems: 'center', gap: '14px' }}>
-              <div
-                style={{
-                  width: '44px',
-                  height: '44px',
-                  borderRadius: '999px',
-                  backgroundColor: '#FBFBDC',
-                  color: '#024F47',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  fontFamily: "'Goudy Old Style', 'Goudy Bookletter 1911', serif",
-                  fontWeight: 700,
-                  fontSize: '18px',
-                  flexShrink: 0,
-                }}
-              >
-                {linkedTestimonial.initials}
-              </div>
-              <div>
-                <p style={{ margin: 0, fontWeight: 600, fontSize: '16px', color: '#FEFFFF' }}>
-                  {linkedTestimonial.name}
-                </p>
-                <p style={{ margin: 0, fontSize: '14px', color: '#C6C6C7' }}>
-                  {linkedTestimonial.roleCompany}
-                </p>
-              </div>
-            </div>
+            <p className="mt-4 mb-0 text-[14px] font-bold">
+              {linkedTestimonial.name} · <span className="font-medium opacity-80">{linkedTestimonial.roleCompany}</span>
+            </p>
           </section>
         )}
 
-        {/* Next Project Navigation */}
-        <Link
-          href={`/works/${nextProject.slug}`}
-          className="animated-btn"
+        {/* Next Project Card */}
+        <section
+          className="rounded-[26px] p-7 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6"
           style={{
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'space-between',
-            flexWrap: 'wrap',
-            gap: '16px',
-            backgroundColor: '#FFFFFF',
-            borderRadius: '24px',
-            padding: '28px 32px',
-            border: '1px solid rgba(2, 79, 71, 0.14)',
-            textDecoration: 'none',
-            color: '#024F47',
+            background: 'linear-gradient(135deg, var(--emerald) 0%, var(--emerald-deep) 100%)',
+            border: '1px solid var(--gold)',
           }}
         >
           <div>
-            <p style={{ margin: '0 0 4px', fontSize: '13px', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.06em', color: '#688783' }}>
-              Next Project · {nextProject.number}
-            </p>
-            <p
-              style={{
-                margin: 0,
-                fontFamily: "'Goudy Old Style', 'Goudy Bookletter 1911', serif",
-                fontWeight: 700,
-                fontSize: '30px',
-                color: '#024F47',
-              }}
-            >
+            <span className="text-[12px] font-wordmark tracking-[0.16em] uppercase" style={{ color: 'var(--gold-bright)' }}>
+              Next Case Study · {nextProject.number}
+            </span>
+            <h2 className="font-display m-0 mt-1 text-[30px] font-semibold" style={{ color: 'var(--cream)' }}>
               {nextProject.title}
+            </h2>
+            <p className="m-0 mt-1 text-[14px]" style={{ color: 'var(--cream-soft)' }}>
+              {nextProject.category} · {nextProject.client}
             </p>
           </div>
-          <span
-            style={{
-              padding: '10px 22px',
-              borderRadius: '999px',
-              backgroundColor: '#024F47',
-              color: '#FFFFFF',
-              fontFamily: "'Goudy Old Style', 'Goudy Bookletter 1911', serif",
-              fontWeight: 700,
-              fontSize: '17px',
-            }}
-          >
-            Explore Case Study →
-          </span>
-        </Link>
+          <Link href={`/works/${nextProject.slug}`} className="btn-gold">
+            <span>View Project</span>
+            <span aria-hidden="true">→</span>
+          </Link>
+        </section>
       </main>
 
       <Footer />

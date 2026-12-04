@@ -1,33 +1,39 @@
 export interface TimelineEntry {
   id: string;
-  year: string;
+  phase: string;
+  title: string;
   milestone: string;
 }
 
 export const timeline: TimelineEntry[] = [
   {
-    id: '2023-founding',
-    year: '2023',
-    milestone: 'Solo studio founded, MVP launched',
+    id: 'phase-1',
+    phase: '01 · Origin',
+    title: 'Studio Craft & MVP Delivery',
+    milestone: 'Launched core UI/UX design and rapid web MVP engineering.',
   },
   {
-    id: '2023-traction',
-    year: '2023',
-    milestone: '10+ clients, 15+ projects',
+    id: 'phase-2',
+    phase: '02 · Traction',
+    title: '10+ Clients · 15+ Shipped Builds',
+    milestone: 'Expanded into custom web apps, e-commerce platforms, and brand systems.',
   },
   {
-    id: '2024-growth',
-    year: '2024',
-    milestone: '30+ clients, 50+ projects',
+    id: 'phase-3',
+    phase: '03 · Scale',
+    title: '30+ Clients Worldwide · 50+ Launches',
+    milestone: 'Added cross-platform iOS & Android mobile engineering and REST API architecture.',
   },
   {
-    id: '2025-scale',
-    year: '2025',
-    milestone: '200+ projects, 98% satisfaction',
+    id: 'phase-4',
+    phase: '04 · Velocity',
+    title: '200+ Projects · 98% Satisfaction',
+    milestone: 'Standardized full-stack delivery pipelines, technical SEO, and design systems.',
   },
   {
-    id: '2026-ecosystem',
-    year: '2026',
-    milestone: 'Nexov ecosystem launched, full rebrand completed',
+    id: 'phase-5',
+    phase: '05 · Ecosystem',
+    title: 'Unified Nexov Studio, Labs & Digital',
+    milestone: 'Brought design, engineering, and growth together under one cohesive three-colour identity.',
   },
 ];

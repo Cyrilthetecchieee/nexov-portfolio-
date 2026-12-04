@@ -1,10 +1,93 @@
-"use client";
+'use client';
 
 import React, { useState } from 'react';
 import { contactPageContent } from '@/data/site';
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
+interface FloatingFieldProps {
+  id: string;
+  name: string;
+  label: string;
+  type?: 'text' | 'email';
+  value: string;
+  onChange: (val: string) => void;
+  multiline?: boolean;
+}
+
+function FloatingField({ id, name, label, type = 'text', value, onChange, multiline = false }: FloatingFieldProps) {
+  const [focused, setFocused] = useState(false);
+  const lifted = focused || value.length > 0;
+
+  return (
+    <div className="relative pt-5">
+      <label
+        htmlFor={id}
+        className="pointer-events-none absolute left-0 transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)]"
+        style={{
+          top: lifted ? '0px' : '22px',
+          fontSize: lifted ? '11px' : '15px',
+          letterSpacing: lifted ? '0.18em' : '0.01em',
+          textTransform: lifted ? 'uppercase' : 'none',
+          fontFamily: lifted ? 'var(--font-mono)' : 'var(--font-body)',
+          color: focused ? 'var(--gold-light)' : 'var(--ivory-70)',
+        }}
+      >
+        {label} *
+      </label>
+
+      {multiline ? (
+        <textarea
+          id={id}
+          name={name}
+          rows={4}
+          required
+          value={value}
+          onFocus={() => setFocused(true)}
+          onBlur={() => setFocused(false)}
+          onChange={(e) => onChange(e.target.value)}
+          className="w-full bg-transparent border-0 border-b py-2.5 text-[16px] outline-none resize-y min-h-[110px]"
+          style={{
+            borderColor: 'var(--ivory-12)',
+            color: 'var(--ivory)',
+            fontFamily: 'var(--font-body)',
+          }}
+        />
+      ) : (
+        <input
+          id={id}
+          name={name}
+          type={type}
+          required
+          value={value}
+          onFocus={() => setFocused(true)}
+          onBlur={() => setFocused(false)}
+          onChange={(e) => onChange(e.target.value)}
+          className="w-full bg-transparent border-0 border-b py-2.5 text-[16px] outline-none"
+          style={{
+            borderColor: 'var(--ivory-12)',
+            color: 'var(--ivory)',
+            fontFamily: 'var(--font-body)',
+          }}
+        />
+      )}
+
+      {/* Gold Underline Fill on Focus */}
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute left-0 right-0 bottom-0 h-[1.5px] origin-left transition-transform duration-350 ease-[cubic-bezier(0.16,1,0.3,1)]"
+        style={{
+          background: 'linear-gradient(90deg, var(--gold), var(--gold-light))',
+          transform: focused ? 'scaleX(1)' : 'scaleX(0)',
+        }}
+      />
+    </div>
+  );
+}
+
+/**
+ * Contact Form with Floating Labels, Gold Focus Underlines & Self-Drawing Success Checkmark
+ */
 export default function ContactFormClient() {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
@@ -72,8 +155,20 @@ export default function ContactFormClient() {
   };
 
   return (
-    <form onSubmit={handleSubmit} noValidate style={{ display: 'flex', flexDirection: 'column', gap: '18px' }}>
-      <div style={{ position: 'absolute', left: '-9999px', width: '1px', height: '1px', overflow: 'hidden' }} aria-hidden="true">
+    <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-7">
+      <style>{`
+        @keyframes nexovCheckDraw {
+          from { stroke-dashoffset: 32; }
+          to { stroke-dashoffset: 0; }
+        }
+        .nexov-check-path {
+          stroke-dasharray: 32;
+          stroke-dashoffset: 32;
+          animation: nexovCheckDraw 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+      `}</style>
+
+      <div className="sr-only" aria-hidden="true">
         <label htmlFor="contact-website">Website</label>
         <input
           id="contact-website"
@@ -86,149 +181,48 @@ export default function ContactFormClient() {
         />
       </div>
 
-      <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
-        <label
-          htmlFor="contact-name"
-          style={{ fontFamily: "'Inter Tight', sans-serif", fontWeight: 600, fontSize: '14px', color: '#024F47' }}
-        >
-          Your Name *
-        </label>
-        <input
-          id="contact-name"
-          name="name"
-          type="text"
-          required
-          value={name}
-          onChange={(e) => setName(e.target.value)}
-          placeholder="Enter your name"
-          style={fieldStyle}
-        />
-      </div>
-
-      <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
-        <label
-          htmlFor="contact-email"
-          style={{ fontFamily: "'Inter Tight', sans-serif", fontWeight: 600, fontSize: '14px', color: '#024F47' }}
-        >
-          Email Address *
-        </label>
-        <input
-          id="contact-email"
-          name="email"
-          type="email"
-          required
-          value={email}
-          onChange={(e) => setEmail(e.target.value)}
-          placeholder="you@company.com"
-          style={fieldStyle}
-        />
-      </div>
-
-      <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
-        <label
-          htmlFor="contact-message"
-          style={{ fontFamily: "'Inter Tight', sans-serif", fontWeight: 600, fontSize: '14px', color: '#024F47' }}
-        >
-          Message *
-        </label>
-        <textarea
-          id="contact-message"
-          name="message"
-          rows={5}
-          required
-          value={message}
-          onChange={(e) => setMessage(e.target.value)}
-          placeholder="How can we help?"
-          style={{ ...fieldStyle, resize: 'vertical', minHeight: '130px' }}
-        />
-      </div>
+      <FloatingField id="contact-name" name="name" label="Your Name" value={name} onChange={setName} />
+      <FloatingField id="contact-email" name="email" label="Email Address" type="email" value={email} onChange={setEmail} />
+      <FloatingField id="contact-message" name="message" label="Message" value={message} onChange={setMessage} multiline />
 
       {feedback && (
         <div
           role="status"
           aria-live="polite"
+          className="rounded-2xl px-4 py-3.5 text-[14px] font-medium flex items-center gap-3"
           style={{
-            padding: '12px 16px',
-            borderRadius: '14px',
-            fontFamily: "'Inter Tight', sans-serif",
-            fontSize: '14px',
-            fontWeight: 500,
-            backgroundColor: status === 'error' ? '#FEF2F2' : '#E8F4F1',
-            color: status === 'error' ? '#991B1B' : '#024F47',
-            border:
-              status === 'error'
-                ? '1px solid rgba(153, 27, 27, 0.2)'
-                : '1px solid rgba(2, 79, 71, 0.2)',
+            backgroundColor: status === 'error' ? 'rgba(220, 38, 38, 0.14)' : 'rgba(212, 175, 90, 0.12)',
+            color: 'var(--ivory)',
+            border: status === 'error' ? '1px solid rgba(248, 113, 113, 0.45)' : '1px solid var(--gold)',
           }}
         >
-          {feedback}
+          {status === 'success' && (
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" className="shrink-0" aria-hidden="true">
+              <circle cx="12" cy="12" r="10" stroke="#D4AF5A" strokeWidth="1.5" />
+              <path
+                d="M7.5 12.5L10.5 15.5L16.5 9"
+                stroke="#E8C878"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                className="nexov-check-path"
+              />
+            </svg>
+          )}
+          <span>{feedback}</span>
         </div>
       )}
 
-      <div>
+      <div className="pt-2">
         <button
           type="submit"
           disabled={status === 'loading'}
-          className="animated-btn"
-          style={{
-            display: 'inline-flex',
-            alignItems: 'center',
-            padding: '5px',
-            gap: '6px',
-            border: '1.5px solid #024F47',
-            borderRadius: '999px',
-            backgroundColor: 'transparent',
-            cursor: status === 'loading' ? 'not-allowed' : 'pointer',
-            opacity: status === 'loading' ? 0.7 : 1,
-          }}
+          className="btn-gold disabled:opacity-60 disabled:cursor-not-allowed"
         >
-          <span
-            style={{
-              width: '44px',
-              height: '44px',
-              borderRadius: '50%',
-              backgroundColor: '#024F47',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-            }}
-            aria-hidden="true"
-          >
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
-              <path d="M6 5L13 12L6 19" stroke="white" strokeWidth="2.5" strokeLinecap="square" strokeDasharray="4 5" />
-              <path d="M13 5L20 12L13 19" stroke="white" strokeWidth="2.5" strokeLinecap="square" strokeDasharray="4 5" />
-            </svg>
-          </span>
-          <span
-            style={{
-              height: '44px',
-              padding: '0 26px',
-              borderRadius: '999px',
-              backgroundColor: '#024F47',
-              color: '#FFFFFF',
-              display: 'flex',
-              alignItems: 'center',
-              fontFamily: "'Goudy Old Style', 'Goudy Bookletter 1911', serif",
-              fontWeight: 700,
-              fontSize: '19px',
-            }}
-          >
-            {status === 'loading' ? 'Sending...' : contactPageContent.submitLabel}
-          </span>
+          <span>{status === 'loading' ? 'Sending...' : contactPageContent.submitLabel}</span>
+          <span className="btn-arrow" aria-hidden="true">→</span>
         </button>
       </div>
     </form>
   );
 }
-
-const fieldStyle: React.CSSProperties = {
-  width: '100%',
-  boxSizing: 'border-box',
-  padding: '12px 14px',
-  borderRadius: '14px',
-  border: '1px solid rgba(2, 79, 71, 0.2)',
-  backgroundColor: '#FAFBDD',
-  fontFamily: "'Inter Tight', sans-serif",
-  fontSize: '15px',
-  color: '#024F47',
-};
